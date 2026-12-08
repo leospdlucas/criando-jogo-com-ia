@@ -1,0 +1,700 @@
+# ELDERVORA: ALÉM DOS REINOS PERDIDOS
+## Atualização do Planejamento — Versão 0.4
+### Preparação para desenvolvimento com agentes de IA
+
+**Documento de referência:** Documento-Mestre v0.3  
+**Objetivo desta atualização:** transformar as decisões gerais do projeto em especificações técnicas e tarefas executáveis, sem mexer no escopo criativo já aprovado.
+
+---
+
+# 1. ORGANIZAÇÃO DOS DOCUMENTOS
+
+O documento-mestre continua sendo a referência central do projeto, mas as regras de implementação não devem ficar todas nele.
+
+Cada documento cuida de uma responsabilidade.
+
+## 1.1 Estrutura oficial de documentação
+
+```text
+docs/
+├── MASTER_DOCUMENT.md
+├── GAME_BRIEF.md
+├── GDD.md
+├── TDD.md
+├── ART_DIRECTION.md
+├── CIVILIZATION_BIBLE.md
+├── CREATURE_BIBLE.md
+├── BLUEPRINT_SYSTEM.md
+├── PUZZLE_SYSTEM.md
+├── TASKS.md
+├── BUG_LOG.md
+└── REGRESSION_TESTS.md
+```
+
+### Responsabilidade de cada documento
+
+| Documento | Responsabilidade |
+|---|---|
+| MASTER_DOCUMENT.md | Visão completa e decisões fundamentais do projeto |
+| GAME_BRIEF.md | Resumo do jogo, proposta e escopo |
+| GDD.md | Mecânicas, regras e experiência de gameplay |
+| TDD.md | Arquitetura, cenas, scripts, Resources e implementação |
+| ART_DIRECTION.md | Identidade visual, modelagem e referências |
+| CIVILIZATION_BIBLE.md | História e identidade das civilizações |
+| CREATURE_BIBLE.md | Famílias, espécies, habilidades e comportamentos |
+| BLUEPRINT_SYSTEM.md | Raridade, descoberta, fragmentos e fabricação |
+| PUZZLE_SYSTEM.md | Regras, tipos, pistas e recompensas dos puzzles |
+| TASKS.md | Tarefas de desenvolvimento e critérios de aceitação |
+| BUG_LOG.md | Problemas encontrados e suas soluções |
+| REGRESSION_TESTS.md | Testes para preservar funcionalidades existentes |
+
+**Regra:** toda decisão de design vai para o documento correspondente. O TDD explica como implementá-la, e o TASKS quebra essa implementação em atividades concretas.
+
+O NotebookLM serve para consultar e comparar esses documentos. A fonte oficial e versionada é o GitHub.
+
+---
+
+# 2. DEFINIÇÕES FUNCIONAIS DO MVP
+
+Antes de começar a programar, ficam adotadas estas definições provisórias.
+
+## 2.1 Inventário básico
+
+<escape> </escape>**Capacidade inicial:** 20 slots.
+
+**Organização visual:** grade de 5 colunas por 4 linhas.
+
+**Tipos de itens iniciais:**
+- Recursos naturais.
+- Materiais processados.
+- Ferramentas.
+- Artefatos arqueológicos.
+- Itens fabricáveis.
+
+**Regras:**
+
+1. Cada slot pode armazenar um tipo de item.
+2. Itens iguais podem ser empilhados.
+3. O limite de empilhamento será definido individualmente em cada `ItemData`.
+4. Se o inventário estiver cheio, o jogador não pode recolher itens que não tenham espaço disponível.
+5. O jogador pode selecionar um item e transferi-lo para outro slot.
+6. O jogador pode descartar itens.
+7. O inventário deve atualizar automaticamente a quantidade exibida.
+8. Os itens importantes de missão e os blueprints desbloqueados devem possuir regras próprias de armazenamento e persistência.
+
+**Interface inicial:**
+- Grade de slots.
+- Ícone do item.
+- Quantidade.
+- Descrição ao selecionar.
+- Indicação de espaço disponível.
+
+**Fora do MVP inicial:**
+- Peso e limite de carga.
+- Equipamentos com atributos complexos.
+- Organização automática avançada.
+- Sistema de comércio.
+- Inventário compartilhado entre criaturas.
+
+O inventário deve aguentar expansões futuras sem precisar ser reescrito do zero.
+
+## 2.2 Interação de Fyrn com a estação térmica
+
+No começo, as tarefas são atribuídas manualmente.
+
+**Pré-requisitos:**
+- Fyrn precisa estar domesticado.
+- O jogador precisa ter acesso à estação térmica.
+- A estação precisa estar construída.
+- Fyrn precisa estar disponível e não incapacitado.
+
+**Fluxo de uso:**
+
+1. O jogador se aproxima da estação térmica.
+2. Interage com a estação.
+3. Abre a interface de gerenciamento.
+4. Seleciona a opção de atribuir criatura.
+5. Escolhe Fyrn.
+6. Fyrn recebe a tarefa.
+7. Fyrn vai até a estação.
+8. Ao chegar, entra no estado `WORK`.
+9. A estação começa a receber energia térmica.
+10. O processamento ocorre conforme a receita e a capacidade da estação.
+
+**Regras operacionais:**
+
+- Uma criatura pode executar apenas uma tarefa por vez.
+- Uma estação terá inicialmente capacidade para uma criatura.
+- Fyrn deve permanecer próximo à estação durante o trabalho.
+- O jogador pode cancelar a tarefa.
+- Fyrn deve interromper o trabalho caso seja incapacitado.
+- Uma ameaça crítica pode interromper temporariamente a atividade.
+- Ao terminar ou cancelar a tarefa, Fyrn deve retornar ao comportamento padrão de companheiro.
+
+**Separação de responsabilidades:**
+
+- `FyrnWork`: controla a disponibilidade e execução da tarefa.
+- `WorkComponent`: gerencia a atribuição de trabalho.
+- `ThermalStation`: controla a receita, o progresso e os resultados do processamento.
+- `CreatureCommands`: recebe as instruções do jogador.
+- `StateMachine`: controla o estado atual da criatura.
+
+Fyrn fornece a energia térmica e a estação controla o processamento. Com essa separação, outras criaturas podem ser ligadas a estações diferentes no futuro.
+
+## 2.3 Sobrevivência no MVP
+
+Para não encher o jogo de sistemas e barras, o primeiro MVP tem só dois atributos de sobrevivência ativos:
+
+**Saúde**
+- Representa a condição física do jogador.
+- Diminui quando recebe dano.
+- Ao chegar a zero, o jogador entra no estado de derrota.
+- Pode ser recuperada por itens ou mecanismos que serão implementados posteriormente.
+
+**Resistência**
+- Representa a capacidade de realizar ações físicas.
+- Será consumida principalmente durante a corrida.
+- Será recuperada gradualmente quando o jogador não estiver realizando ações que a consumam.
+
+**Não serão implementados inicialmente:**
+- Fome.
+- Sede.
+- Temperatura corporal.
+- Clima com efeitos sobre o jogador.
+- Doenças.
+- Sistema complexo de alimentação.
+
+Eles podem entrar depois que o núcleo de gameplay for validado.
+
+**Justificativa:** o primeiro MVP precisa demonstrar exploração, movimentação, domesticação, criaturas e produção. Sistemas de sobrevivência adicionais aumentariam o escopo sem validar diretamente esses pilares.
+
+---
+
+# 3. ANIMAÇÕES DO FYRN — ESCALONAMENTO
+
+As 13 animações previstas continuam fazendo parte da identidade completa de Fyrn, mas o protótipo inicial não precisa de todas.
+
+## 3.1 Protótipo de movimentação
+
+**Fase 2:**
+- `Idle`
+- `Walk`
+
+O modelo pode ser provisório, com animações simples.
+
+O comportamento de seguir o jogador usa a animação `Walk` quando Fyrn estiver em deslocamento.
+
+Não será necessário produzir uma animação exclusiva de `Follow`.
+
+## 3.2 Domesticação e trabalho
+
+**Fase 3:**
+- `Interact`
+- `Tame`
+
+**Fase 4:**
+- `Work`
+- `Rest`
+
+Essas animações podem ser substituídas temporariamente por animações simples ou transições provisórias enquanto a arte final não estiver disponível.
+
+## 3.3 Combate e expansão
+
+**Fase 7:**
+- `Run`
+- `Attack`
+- `Thermal Pulse`
+- `Damage`
+- `Stagger`
+- `Defeated`
+
+A animação `Run` pode vir antes, se Fyrn precisar se deslocar rápido.
+
+## 3.4 Lista consolidada
+
+| Animação | Fase | Prioridade |
+|---|---|---|
+| Idle | 2 | Obrigatória |
+| Walk | 2 | Obrigatória |
+| Interact | 3 | Necessária |
+| Tame | 3 | Necessária |
+| Work | 4 | Necessária |
+| Rest | 4 | Opcional no primeiro protótipo |
+| Run | 7 | Posterior |
+| Attack | 7 | Posterior |
+| Thermal Pulse | 7 | Posterior |
+| Damage | 7 | Posterior |
+| Stagger | 7 | Posterior |
+| Defeated | 7 | Posterior |
+| Follow | — | Comportamento usando Walk |
+
+A animação `Follow` não precisa existir como arquivo separado, porque seguir é um comportamento controlado pela máquina de estados.
+
+---
+
+# 4. TDD — ESPECIFICAÇÃO TÉCNICA DAS FASES 1 E 2
+
+# FASE 1 — PROTÓTIPO JOGÁVEL
+
+## 4.1 Objetivo
+
+Criar uma primeira versão funcional do ambiente de Eldervora, com movimentação em terceira pessoa, câmera livre, colisões e interação básica.
+
+O objetivo é validar a fundação técnica do jogo. Cenário bonito fica para depois.
+
+## 4.2 Cenas
+
+```text
+scenes/
+├── main/
+│   └── main.tscn
+├── player/
+│   ├── player.tscn
+│   └── player_camera.tscn
+├── world/
+│   ├── test_world.tscn
+│   └── ground_test.tscn
+└── ui/
+    ├── hud.tscn
+    └── interaction_prompt.tscn
+```
+
+### Responsabilidade das cenas
+
+**main.tscn**
+- Cena principal.
+- Instancia o jogador.
+- Instancia o ambiente de teste.
+- Controla a inicialização.
+
+**player.tscn**
+- Corpo físico.
+- Colisão.
+- Controle de movimentação.
+- Referência à câmera.
+
+**player_camera.tscn**
+- Câmera em terceira pessoa.
+- Rotação horizontal e vertical.
+- Controle de distância.
+- Limitação de rotação vertical.
+
+**test_world.tscn**
+- Ambiente simples.
+- Terreno.
+- Obstáculos.
+- Plataformas de teste.
+- Elementos de colisão.
+
+**hud.tscn**
+- Interface inicial.
+- Indicadores básicos.
+- Área reservada para informações de interação.
+
+## 4.3 Scripts
+
+```text
+scripts/
+├── core/
+│   └── game_manager.gd
+├── player/
+│   ├── player_controller.gd
+│   ├── player_movement.gd
+│   └── player_camera_controller.gd
+├── world/
+│   └── world_manager.gd
+└── interaction/
+    └── interaction_component.gd
+```
+
+**player_controller.gd**
+- Coordena o comportamento do jogador.
+- Recebe os comandos.
+- Integra movimentação e interação.
+
+**player_movement.gd**
+- Movimentação física.
+- Gravidade.
+- Corrida.
+- Resistência.
+- Colisões.
+
+**player_camera_controller.gd**
+- Rotação da câmera.
+- Controle de distância.
+- Limites verticais.
+- Suavização de movimento.
+
+**interaction_component.gd**
+- Detecta objetos interativos.
+- Verifica distância.
+- Solicita interação.
+- Comunica-se com o objeto selecionado.
+
+**game_manager.gd**
+- Inicialização do jogo.
+- Gerenciamento do estado geral.
+- Preparação para sistemas futuros.
+
+## 4.4 Resources
+
+Na Fase 1, o jogador não precisa de Resources complexos.
+
+Só entra um recurso de configuração, caso os parâmetros de movimentação precisem sair do script:
+
+```text
+data/
+└── player/
+    └── player_config.tres
+```
+
+Nada de criar estruturas genéricas sem necessidade.
+
+## 4.5 Critérios de aceitação
+
+A Fase 1 só será considerada concluída quando:
+
+- O projeto iniciar sem erros.
+- O jogador aparecer no ambiente.
+- A movimentação funcionar.
+- A câmera acompanhar o jogador.
+- A câmera puder ser controlada livremente.
+- O jogador não atravessar o terreno.
+- As colisões funcionarem.
+- A corrida consumir resistência.
+- A resistência se recuperar.
+- A interação básica detectar um objeto.
+- O projeto funcionar em uma resolução de PC comum.
+
+---
+
+# FASE 2 — PRIMEIRA CRIATURA: FYRN
+
+## 4.6 Objetivo
+
+Criar a primeira versão funcional de Fyrn usando modelo provisório.
+
+A prioridade é implementar movimentação, navegação e o comportamento de seguir o jogador.
+
+Não produzir a arte final antes de validar o comportamento.
+
+## 4.7 Estrutura de cenas
+
+```text
+scenes/
+└── creatures/
+    └── fyrn/
+        ├── fyrn.tscn
+        ├── fyrn_visual.tscn
+        └── fyrn_test_environment.tscn
+```
+
+**fyrn.tscn**
+
+Estrutura inicial:
+
+```text
+Fyrn (CharacterBody3D)
+├── CollisionShape3D
+├── VisualRoot (Node3D)
+│   └── PlaceholderModel
+├── AnimationPlayer
+├── AnimationTree
+├── NavigationAgent3D
+├── DetectionArea (Area3D)
+│   └── CollisionShape3D
+├── InteractionArea (Area3D)
+│   └── CollisionShape3D
+└── StateMachine (Node)
+```
+
+Combate, trabalho e domesticação entram nas fases correspondentes. Assim nenhum sistema é criado antes de ter uso.
+
+## 4.8 Scripts
+
+```text
+scripts/
+└── creatures/
+    ├── creature_base.gd
+    ├── creature_movement.gd
+    ├── creature_commands.gd
+    ├── creature_state_machine.gd
+    ├── creature_relationship.gd
+    └── fyrn/
+        └── fyrn_controller.gd
+```
+
+**creature_base.gd**
+- Classe base para criaturas.
+- Atributos comuns.
+- Referência ao Resource de dados.
+- Métodos compartilhados.
+
+**creature_movement.gd**
+- Movimento físico.
+- Navegação.
+- Controle de velocidade.
+- Atualização do destino.
+
+**creature_commands.gd**
+- Recebe comandos.
+- Seguir.
+- Aguardar.
+- Retornar.
+- Preparação para comandos de combate.
+
+**creature_state_machine.gd**
+- Controla o estado atual.
+- Evita que scripts diferentes alterem o comportamento simultaneamente.
+- Centraliza transições.
+
+**fyrn_controller.gd**
+- Configura o comportamento específico de Fyrn.
+- Integra os componentes.
+- Controla particularidades da espécie.
+
+**creature_relationship.gd**
+- Será preparado para a Fase 3.
+- Não deve implementar afinidade completa na Fase 2.
+
+## 4.9 Resources
+
+```text
+data/
+└── creatures/
+    ├── creature_data.gd
+    ├── fyrn_data.tres
+    └── abilities/
+```
+
+**CreatureData** deve conter informações configuráveis:
+
+- Nome.
+- Família.
+- Vida máxima.
+- Energia máxima.
+- Velocidade de movimento.
+- Velocidade de perseguição.
+- Distância de percepção.
+- Referências visuais.
+- Dados de habilidades.
+
+Os valores específicos de Fyrn seguem provisórios até os testes de gameplay.
+
+A arquitetura deve permitir a criação de outras criaturas sem duplicar a lógica básica.
+
+## 4.10 Máquina de estados inicial
+
+A máquina de estados deve começar pequena.
+
+Estados da Fase 2:
+
+- `IDLE`
+- `FOLLOW`
+- `MOVE_TO_TARGET`
+
+Estados posteriores:
+
+- `INVESTIGATE`
+- `DEFEND`
+- `ATTACK`
+- `RETREAT`
+- `WORK`
+- `REST`
+- `INTERACT`
+- `INCAPACITATED`
+
+O estado `FOLLOW` deve ser ativado quando o jogador estiver suficientemente distante de Fyrn.
+
+O estado `IDLE` deve ser usado quando Fyrn estiver próximo e não houver outra instrução ativa.
+
+## 4.11 Critérios de aceitação
+
+A Fase 2 só será considerada concluída quando:
+
+- Fyrn aparecer no ambiente.
+- Fyrn possuir colisão funcional.
+- Fyrn não atravessar obstáculos.
+- Fyrn conseguir navegar até o jogador.
+- Fyrn acompanhar o jogador.
+- Fyrn parar quando estiver próximo.
+- Fyrn retornar ao acompanhamento quando o jogador se afastar.
+- Fyrn não ficar preso continuamente em obstáculos simples.
+- A máquina de estados controlar corretamente o comportamento.
+- A criatura usar as animações provisórias disponíveis.
+- Não houver erros críticos no console.
+
+---
+
+# 5. TASKS.md — TAREFAS ATÔMICAS
+
+As tarefas abaixo devem ser feitas uma a uma ou em pequenos grupos relacionados.
+
+Cada tarefa deve possuir:
+- Identificador.
+- Descrição.
+- Arquivos envolvidos.
+- Dependências.
+- Critério de aceitação.
+- Status.
+
+## 5.1 Fase 1 — Fundação
+
+| ID | Tarefa | Arquivos principais | Dependência |
+|---|---|---|---|
+| F1-01 | Criar projeto Godot 4.x | project.godot | Nenhuma |
+| F1-02 | Configurar estrutura de diretórios | Pastas do projeto | F1-01 |
+| F1-03 | Criar cena principal | main.tscn | F1-01 |
+| F1-04 | Criar ambiente de teste | test_world.tscn | F1-03 |
+| F1-05 | Criar cena do jogador | player.tscn | F1-03 |
+| F1-06 | Implementar movimentação | player_movement.gd | F1-05 |
+| F1-07 | Implementar câmera | player_camera_controller.gd | F1-05 |
+| F1-08 | Implementar colisões | player.tscn | F1-06 |
+| F1-09 | Implementar corrida | player_movement.gd | F1-06 |
+| F1-10 | Implementar resistência | player_movement.gd | F1-09 |
+| F1-11 | Criar interação básica | interaction_component.gd | F1-05 |
+| F1-12 | Criar HUD inicial | hud.tscn | F1-03 |
+| F1-13 | Executar testes de integração | tests/ | F1-01 a F1-12 |
+
+## 5.2 Fase 2 — Fyrn
+
+| ID | Tarefa | Arquivos principais | Dependência |
+|---|---|---|---|
+| F2-01 | Criar CreatureData | creature_data.gd | F1-02 |
+| F2-02 | Criar dados de Fyrn | fyrn_data.tres | F2-01 |
+| F2-03 | Criar cena de Fyrn | fyrn.tscn | F2-01 |
+| F2-04 | Criar modelo provisório | fyrn_visual.tscn | F2-03 |
+| F2-05 | Implementar corpo físico | creature_base.gd | F2-03 |
+| F2-06 | Implementar movimentação | creature_movement.gd | F2-05 |
+| F2-07 | Implementar navegação | fyrn.tscn | F2-06 |
+| F2-08 | Implementar comandos | creature_commands.gd | F2-06 |
+| F2-09 | Criar máquina de estados | creature_state_machine.gd | F2-05 |
+| F2-10 | Implementar estado IDLE | creature_state_machine.gd | F2-09 |
+| F2-11 | Implementar estado FOLLOW | creature_state_machine.gd | F2-10 |
+| F2-12 | Integrar animações provisórias | AnimationTree | F2-04 |
+| F2-13 | Integrar Fyrn ao ambiente | main.tscn | F2-03 |
+| F2-14 | Testar acompanhamento | tests/ | F2-11 |
+| F2-15 | Testar navegação e obstáculos | tests/ | F2-07 |
+| F2-16 | Testar estabilidade da FSM | tests/ | F2-09 |
+
+## 5.3 Fases posteriores
+
+As fases 3 e 4 precisam ganhar tarefas detalhadas antes de começar.
+
+**Fase 3 — Domesticação e relacionamento**
+- Desafio de domesticação.
+- Estados de interação.
+- Sistema de afinidade.
+- Experiência.
+- Cuidados.
+- Interface de relacionamento.
+
+**Fase 4 — Trabalho e produção**
+- Componente de trabalho.
+- Interface de atribuição.
+- Estação térmica.
+- Sistema de receitas.
+- Progresso de processamento.
+- Interrupção e retomada de tarefas.
+
+Não iniciar essas fases antes de validar as anteriores.
+
+---
+
+# 6. REGRA DE TRABALHO COM AGENTES DE IA
+
+Os agentes de IA devem trabalhar com tarefas pequenas e contexto controlado.
+
+## 6.1 Antes de iniciar uma tarefa
+
+O agente deve consultar:
+
+1. GAME_BRIEF.md.
+2. GDD.md, quando a tarefa envolver gameplay.
+3. TDD.md, quando envolver implementação.
+4. Documento específico do sistema.
+5. TASKS.md.
+
+O agente deve identificar as dependências e os arquivos envolvidos antes de alterar o projeto.
+
+## 6.2 Durante a implementação
+
+- Não alterar arquivos sem necessidade.
+- Não criar sistemas não solicitados.
+- Não duplicar funcionalidades existentes.
+- Não substituir arquitetura aprovada sem justificar.
+- Usar GDScript tipado.
+- Preservar compatibilidade com Godot 4.x.
+- Usar Resources para dados configuráveis.
+- Separar lógica de gameplay e apresentação.
+- Não antecipar sistemas de fases futuras sem autorização.
+
+## 6.3 Ao concluir uma tarefa
+
+O agente deve informar:
+
+- Arquivos criados.
+- Arquivos modificados.
+- Funcionalidades implementadas.
+- Testes executados.
+- Resultado dos testes.
+- Problemas conhecidos.
+- Dependências restantes.
+
+Uma tarefa só pode ser marcada como concluída após atender seus critérios de aceitação.
+
+## 6.4 Controle de alterações
+
+Antes de modificar um sistema existente, o agente deve:
+
+1. Identificar suas dependências.
+2. Verificar os testes existentes.
+3. Fazer alterações localizadas.
+4. Executar os testes relacionados.
+5. Registrar possíveis regressões.
+
+O agente não deve considerar uma tarefa concluída apenas porque o código foi escrito.
+
+---
+
+# 7. REGRA DE EVOLUÇÃO DO DOCUMENTO
+
+O Documento-Mestre v0.3 continua sendo a base conceitual.
+
+A versão 0.4 acrescenta definições operacionais para iniciar o desenvolvimento.
+
+As próximas atualizações devem:
+
+- Preservar decisões aprovadas.
+- Registrar alterações de escopo.
+- Atualizar os documentos especializados.
+- Evitar duplicação de regras.
+- Atualizar TASKS.md quando uma decisão afetar a implementação.
+- Atualizar TDD.md quando houver mudança arquitetural.
+
+Nenhuma alteração de design deve ser considerada aprovada apenas porque um agente de IA a sugeriu.
+
+---
+
+# 8. MARCO INICIAL DE DESENVOLVIMENTO
+
+O primeiro objetivo técnico de Eldervora será:
+
+**Criar um jogador controlável em terceira pessoa e uma criatura Fyrn provisória capaz de acompanhá-lo de maneira estável em um ambiente de teste.**
+
+Esse marco deve validar:
+
+- Projeto Godot.
+- Arquitetura inicial.
+- Movimentação.
+- Câmera.
+- Colisões.
+- Navegação.
+- Máquina de estados.
+- Separação entre dados e comportamento.
+
+Só depois dessa validação o desenvolvimento avança para domesticação e trabalho.
+
+**Critério de sucesso:** o jogador consegue explorar o ambiente com movimentação responsiva enquanto Fyrn acompanha seus deslocamentos sem apresentar comportamento instável.
+
+Esse será o primeiro protótipo real de Eldervora.

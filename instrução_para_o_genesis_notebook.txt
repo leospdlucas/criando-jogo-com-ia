@@ -1,0 +1,544 @@
+# DEEP RESEARCH — DESENVOLVIMENTO DE UM RPG SURVIVAL COM CRIATURAS DOMESTICÁVEIS UTILIZANDO INTELIGÊNCIA ARTIFICIAL
+
+Atue como uma equipe multidisciplinar de desenvolvimento de jogos AA e A, formada por:
+
+- Game Director
+- Senior Game Designer
+- Technical Game Designer
+- Game Programmer
+- Especialista em Unreal Engine
+- Especialista em inteligência artificial aplicada a jogos
+- Character Designer e Creature Designer
+- Level Designer
+- World Builder
+- Especialista em sistemas de sobrevivência
+- Especialista em multiplayer e arquitetura de servidores
+- Especialista em otimização e performance
+- Especialista em produção e publicação de jogos independentes.
+
+Quero desenvolver um jogo original do zero, com ferramentas de inteligência artificial fazendo parte do processo de desenvolvimento.
+
+O projeto será um RPG de sobrevivência em mundo aberto, com exploração, coleta de recursos, fabricação de ferramentas, construção de bases, domesticação de criaturas, progressão, batalhas e interação entre jogador e criaturas.
+
+O conceito terá como referência o gênero e algumas mecânicas de jogos como Palworld, Ark: Survival Evolved, Valheim e outros títulos relevantes, mas NÃO deve copiar personagens, criaturas, designs, mapas, nomes, animações, elementos visuais protegidos ou propriedades intelectuais de terceiros.
+
+O objetivo é criar uma propriedade intelectual própria, com identidade visual, universo, criaturas, mecânicas e sistemas originais, com potencial comercial.
+
+Sua missão é fazer uma pesquisa profunda, técnica e estratégica, usando fontes confiáveis, documentação oficial, artigos técnicos, estudos de desenvolvimento de jogos, entrevistas com desenvolvedores e exemplos de jogos publicados.
+
+Não fique só nos vídeos que já enviei. Pesquise a fundo para encontrar boas práticas, tecnologias, ferramentas, soluções técnicas e riscos.
+
+## 1. ANÁLISE DO MERCADO E REFERÊNCIAS
+
+Investigue jogos do gênero survival RPG, especialmente:
+
+- Palworld
+- Ark: Survival Evolved / Survival Ascended
+- Valheim
+- Enshrouded
+- Conan Exiles
+- Grounded
+- V Rising
+- Subnautica
+- Minecraft
+- Outros jogos relevantes.
+
+Para cada jogo, analise:
+- Principais mecânicas.
+- Sistemas de progressão.
+- Construção e gerenciamento de bases.
+- Interação com criaturas ou NPCs.
+- Combate.
+- Exploração.
+- Sobrevivência.
+- Pontos fortes e fracos.
+- Elementos que geram retenção dos jogadores.
+- Problemas técnicos e de design conhecidos.
+
+Identifique oportunidades para criar algo original e diferenciado.
+
+Não recomende copiar mecânicas de maneira indiscriminada. Diferencie conceitos gerais de gênero, implementações específicas e elementos potencialmente protegidos por propriedade intelectual.
+
+## 2. GAME DESIGN DOCUMENT (GDD)
+
+Explique como elaborar um GDD profissional e completo.
+
+Defina:
+- Visão geral do jogo.
+- Proposta de valor.
+- Público-alvo.
+- Gênero e subgêneros.
+- Pilares de design.
+- Loop principal de gameplay.
+- Loops secundários.
+- Progressão de curto, médio e longo prazo.
+- Sistemas de recompensa.
+- Curva de dificuldade.
+- Economia interna.
+- Sistemas de desbloqueio.
+- Condições de vitória e derrota.
+- Rejogabilidade.
+
+Apresente uma proposta de estrutura de GDD adequada ao projeto.
+
+## 3. MUNDO ABERTO E EXPLORAÇÃO
+
+Pesquise como desenvolver um mundo aberto que ofereça exploração interessante e progressiva.
+
+Inclua:
+- Geração procedural versus mapas feitos manualmente.
+- Biomas.
+- Clima dinâmico.
+- Ciclo dia e noite.
+- Ecossistemas.
+- Regiões com diferentes níveis de dificuldade.
+- Masmorras.
+- Ruínas.
+- Cavernas.
+- Recursos exclusivos por região.
+- Eventos aleatórios.
+- Pontos de interesse.
+- Segredos e descobertas.
+- Distribuição inteligente de recursos.
+- Respawn de recursos e criaturas.
+- Navegação e orientação do jogador.
+
+Explique como criar um mundo que incentive a exploração sem parecer vazio ou repetitivo.
+
+## 4. CRIAÇÃO DE CRIATURAS ORIGINAIS
+
+Este é um dos sistemas mais importantes do projeto.
+
+Monte um método para criar criaturas totalmente originais, sem semelhança excessiva com personagens e propriedades intelectuais que já existem.
+
+Cada criatura deve possuir:
+
+- Nome original.
+- Silhueta própria.
+- Anatomia.
+- Tamanho.
+- Características visuais.
+- Personalidade.
+- Comportamento.
+- Habitat.
+- Elemento ou afinidade.
+- Habilidades passivas.
+- Habilidades ativas.
+- Fraquezas.
+- Resistências.
+- Dieta.
+- Forma de domesticação.
+- Raridade.
+- Evolução ou progressão, se aplicável.
+- Utilidade na base.
+- Utilidade na exploração.
+- Utilidade no combate.
+
+Pesquise como desenvolver um sistema de atributos e habilidades que permita variedade sem criar desequilíbrio.
+
+Explore criaturas com habilidades que tenham utilidade real no mundo:
+
+- Criaturas que produzem calor.
+- Criaturas que irrigam plantações.
+- Criaturas que transportam materiais.
+- Criaturas que mineram.
+- Criaturas que cortam madeira.
+- Criaturas que fabricam itens.
+- Criaturas que protegem bases.
+- Criaturas que detectam recursos.
+- Criaturas que ajudam na exploração.
+- Criaturas que auxiliam na movimentação.
+- Criaturas aquáticas.
+- Criaturas voadoras.
+- Criaturas que auxiliam na produção de energia.
+
+Não limite as criaturas a essas funções. Investigue possibilidades criativas e coerentes com suas características biológicas e poderes.
+
+Explique como criar um sistema modular de criaturas para que adicionar novas espécies não exija reprogramar todo o jogo.
+
+## 5. DOMESTICAÇÃO E INTELIGÊNCIA ARTIFICIAL DAS CRIATURAS
+
+Pesquise como implementar:
+
+- Descoberta de criaturas.
+- Rastreamento.
+- Captura.
+- Domesticação.
+- Alimentação.
+- Confiança.
+- Afinidade com o jogador.
+- Comportamento individual.
+- Ordens e comandos.
+- Seguir o jogador.
+- Trabalhar na base.
+- Defender território.
+- Combater inimigos.
+- Descansar.
+- Reagir ao ambiente.
+- Interagir com outras criaturas.
+
+Investigue sistemas de IA como:
+- Finite State Machines.
+- Behavior Trees.
+- Utility AI.
+- GOAP.
+- Sistemas de percepção.
+- Navegação e pathfinding.
+- Machine Learning, quando realmente fizer sentido.
+
+Compare complexidade, custo computacional e benefícios de cada abordagem.
+
+Explique como criar criaturas que pareçam vivas, sem exigir processamento excessivo.
+
+## 6. CONSTRUÇÃO DE BASES E AUTOMAÇÃO
+
+Desenvolva um sistema de construção modular.
+
+Pesquise:
+- Construção por peças.
+- Snap points.
+- Grades de construção.
+- Construção livre.
+- Estruturas defensivas.
+- Paredes, portas, telhados e pisos.
+- Sistemas de energia.
+- Bancadas de fabricação.
+- Depósitos.
+- Plantações.
+- Criação de animais ou criaturas.
+- Estações de trabalho.
+- Armadilhas.
+- Sistemas de defesa.
+
+Explique como conectar as habilidades das criaturas à infraestrutura da base.
+
+Exemplo: uma criatura com afinidade com fogo pode alimentar fornalhas; uma criatura aquática pode irrigar plantações; uma criatura terrestre especializada pode minerar.
+
+Investigue como implementar:
+- Alocação automática de tarefas.
+- Prioridades de trabalho.
+- Gerenciamento de recursos.
+- Rotas de trabalho.
+- Limites de produção.
+- Necessidades de descanso e alimentação.
+- Interrupção de tarefas.
+- Prevenção de congestionamento.
+- Recuperação de criaturas presas em obstáculos.
+
+A base deve funcionar como um pequeno ecossistema automatizado, e não apenas como uma construção decorativa.
+
+## 7. SISTEMA DE SOBREVIVÊNCIA E CRAFTING
+
+Pesquise a implementação de:
+- Fome.
+- Sede.
+- Temperatura corporal.
+- Resistência física.
+- Saúde.
+- Energia.
+- Sono ou descanso, se aplicável.
+- Efeitos climáticos.
+- Doenças ou condições ambientais, se fizerem sentido.
+- Equipamentos.
+- Ferramentas.
+- Armas.
+- Armaduras.
+- Receitas.
+- Bancadas.
+- Árvore tecnológica.
+- Coleta de recursos.
+- Refinamento de materiais.
+
+Apresente uma economia de recursos equilibrada e uma progressão que incentive a evolução do jogador.
+
+## 8. COMBATE E SISTEMA DE BATALHA
+
+Desenvolva uma análise técnica sobre:
+- Combate corpo a corpo.
+- Combate à distância.
+- Armas.
+- Habilidades especiais.
+- Combate com criaturas aliadas.
+- Inimigos comuns.
+- Chefes.
+- Chefes de regiões.
+- Combate em grupo.
+- Resistências elementais.
+- Efeitos de status.
+- Esquiva e bloqueio.
+- Animações e hitboxes.
+- Inteligência artificial inimiga.
+- Balanceamento.
+
+Explique como criar batalhas estratégicas em que escolher a criatura certa seja tão importante quanto o equipamento do jogador.
+
+## 9. ARQUITETURA TÉCNICA E TECNOLOGIAS
+
+Faça uma comparação aprofundada entre:
+
+- Unreal Engine 5.
+- Unity.
+- Godot.
+
+Avalie:
+- Qualidade gráfica.
+- Mundo aberto.
+- Performance.
+- Facilidade de desenvolvimento com IA.
+- Sistema de animação.
+- Física.
+- Inteligência artificial.
+- Construção modular.
+- Multiplayer.
+- Documentação.
+- Comunidade.
+- Custos.
+- Licenciamento.
+- Escalabilidade.
+
+Investigue tecnologias específicas, como:
+- Unreal Engine 5: World Partition, Nanite, Lumen, Gameplay Ability System, Behavior Trees, Mass Entity e PCG.
+- Unity: ECS/DOTS, NavMesh, Addressables e ferramentas de procedural generation.
+- Godot: sistemas de navegação, recursos, física e arquitetura de cenas.
+
+Recomende a melhor tecnologia considerando um projeto independente com ambição de qualidade comercial.
+
+Não escolha uma engine apenas pela qualidade visual. Considere a produtividade, a arquitetura, a manutenção e o custo de desenvolvimento.
+
+## 10. DESENVOLVIMENTO UTILIZANDO INTELIGÊNCIA ARTIFICIAL
+
+Pesquise ferramentas atuais de IA para cada etapa:
+
+- Planejamento e documentação.
+- Programação.
+- Geração de código.
+- Modelagem 3D.
+- Criação de criaturas.
+- Texturas.
+- Materiais.
+- Animações.
+- Rigging.
+- Sons.
+- Música.
+- Dublagem.
+- Design de interface.
+- Level design.
+- Geração procedural.
+- Testes automatizados.
+- Debugging.
+- Otimização.
+
+Compare ferramentas como ChatGPT, Claude, GitHub Copilot, Blender, Meshy, Tripo, Rodin, Scenario, ElevenLabs e outras soluções relevantes.
+
+Verifique quais ferramentas estão disponíveis atualmente, seus preços, limitações, licenças comerciais e formatos de exportação.
+
+Diferencie ferramentas capazes de gerar ativos prontos para produção daquelas que produzem apenas conceitos ou protótipos.
+
+Crie um fluxo de trabalho que permita usar IA sem comprometer a qualidade técnica e artística.
+
+## 11. ARTE, ANIMAÇÃO E IDENTIDADE VISUAL
+
+Investigue:
+- Direção de arte.
+- Estilo visual.
+- Modelagem low-poly versus high-poly.
+- Texturização.
+- Rigging.
+- Animações.
+- Blend spaces.
+- Animação procedural.
+- Efeitos visuais.
+- Iluminação.
+- Vegetação.
+- Ambientes.
+- Interface.
+- Feedback visual e sonoro.
+
+Proponha como construir uma identidade visual consistente para o jogo.
+
+Explique como garantir que as criaturas tenham silhuetas reconhecíveis, animações convincentes e personalidade.
+
+## 12. MULTIPLAYER E INFRAESTRUTURA
+
+Mesmo que o primeiro lançamento seja single-player, investigue a possibilidade de multiplayer futuro.
+
+Compare:
+- Single-player.
+- Cooperação online.
+- Servidores dedicados.
+- Peer-to-peer.
+- Host local.
+- Sincronização de criaturas.
+- Sincronização de bases.
+- Persistência de mundo.
+- Segurança contra cheats.
+- Escalabilidade.
+- Custos de hospedagem.
+
+Explique quais decisões arquiteturais precisam ser tomadas desde o início para evitar reconstruir o jogo posteriormente.
+
+## 13. PERFORMANCE E OTIMIZAÇÃO
+
+Investigue os principais gargalos de jogos survival de mundo aberto:
+
+- Quantidade de criaturas simultâneas.
+- IA e pathfinding.
+- Física.
+- Construções.
+- Draw calls.
+- LOD.
+- Streaming de mundo.
+- Memória RAM e VRAM.
+- Processamento de CPU e GPU.
+- Iluminação.
+- Salvamento.
+- Carregamento de regiões.
+- Otimização de servidores.
+
+Apresente estratégias práticas para alcançar desempenho estável em computadores de diferentes configurações.
+
+Considere escalabilidade gráfica e suporte a diferentes resoluções.
+
+## 14. PROPRIEDADE INTELECTUAL E SEGURANÇA JURÍDICA
+
+Pesquise como desenvolver uma franquia original inspirada no gênero, sem copiar elementos protegidos.
+
+Aborde:
+- Copyright.
+- Marcas registradas.
+- Design de personagens.
+- Trade dress.
+- Plágio.
+- Uso de referências.
+- Ativos gerados por IA.
+- Licenciamento comercial.
+- Direitos sobre modelos, músicas, texturas e sons.
+- Riscos de usar ferramentas de IA com termos comerciais pouco claros.
+
+Apresente um checklist de prevenção de problemas jurídicos.
+
+## 15. PLANO DE PRODUÇÃO E ROADMAP
+
+Monte um plano realista de desenvolvimento dividido em fases:
+
+1. Pesquisa e pré-produção.
+2. Definição do GDD.
+3. Protótipo jogável.
+4. Vertical slice.
+5. Produção dos sistemas principais.
+6. Produção de criaturas e conteúdo.
+7. Integração dos sistemas.
+8. Testes.
+9. Otimização.
+10. Beta.
+11. Lançamento.
+
+Para cada etapa, apresente:
+- Objetivo.
+- Entregáveis.
+- Ferramentas.
+- Dependências.
+- Riscos.
+- Critérios de conclusão.
+- Testes necessários.
+
+Diferencie o que precisa existir no primeiro protótipo do que pode ficar para versões futuras.
+
+## 16. ESCOPO DO MVP
+
+Defina o menor produto jogável que permita validar a diversão do projeto.
+
+O MVP deve considerar:
+- Um pequeno mapa explorável.
+- Pelo menos três biomas ou regiões distintas, caso seja viável.
+- Um conjunto inicial de criaturas originais.
+- Sistema de coleta.
+- Sistema básico de crafting.
+- Construção de uma base.
+- Domesticação.
+- Criaturas trabalhando na base.
+- Combate.
+- Um inimigo especial ou chefe.
+- Progressão inicial.
+
+Avalie o escopo criticamente e reduza o necessário para evitar um projeto inviável.
+
+## 17. ANÁLISE DE RISCOS E ERROS COMUNS
+
+Identifique:
+- Erros de arquitetura.
+- Escopo excessivo.
+- Dependência excessiva de IA.
+- Sistemas complexos implementados cedo demais.
+- Problemas de performance.
+- Falhas de gameplay loop.
+- Sistemas de domesticação sem profundidade.
+- Criaturas sem utilidade real.
+- Construção frustrante.
+- Progressão repetitiva.
+- Falta de identidade própria.
+- Problemas de multiplayer.
+- Custos inesperados.
+
+Explique como prevenir cada problema.
+
+## 18. RESULTADO FINAL DA PESQUISA
+
+Ao concluir, entregue:
+
+1. Resumo executivo do projeto.
+2. Análise de mercado e referências.
+3. Recomendação de engine e tecnologias.
+4. Arquitetura técnica sugerida.
+5. Proposta de gameplay loop.
+6. Estrutura de GDD.
+7. Modelo de criação de criaturas.
+8. Arquitetura de IA das criaturas.
+9. Sistema de construção e automação.
+10. Sistema de combate.
+11. Pipeline de desenvolvimento com IA.
+12. Plano de otimização.
+13. Checklist jurídico.
+14. Roadmap de produção.
+15. Definição do MVP.
+16. Matriz de riscos.
+17. Lista de ferramentas e respectivos custos.
+18. Referências técnicas e links para documentação oficial.
+
+## REGRAS DE QUALIDADE DA PESQUISA
+
+- Não invente informações técnicas.
+- Não apresente opiniões como fatos.
+- Priorize documentação oficial e fontes primárias.
+- Use informações atualizadas.
+- Cite as fontes de cada recomendação importante.
+- Apresente vantagens e desvantagens das alternativas.
+- Identifique claramente o que é comprovado, o que é recomendação e o que é hipótese.
+- Não simplifique excessivamente assuntos técnicos.
+- Não assuma que usar IA significa desenvolver um jogo automaticamente.
+- Não recomende sistemas complexos sem justificar seu custo de implementação.
+- Priorize soluções modulares, escaláveis e sustentáveis.
+- Considere que o projeto será desenvolvido gradualmente e que o escopo deve ser controlado.
+
+O resultado deve funcionar como um documento de referência profissional para orientar o desenvolvimento completo de um RPG Survival original, desde a ideia até um produto comercializável.
+
+Não fique preso a conteúdo em PT-BR. Pesquise material relevante em outros idiomas, mas me responda sempre em PT-BR.
+
+Você vai ser o meu segundo cérebro neste projeto de criar um jogo com IA. Para isso, criei o seguinte repositório: https://github.com/leospdlucas/Criando-jogo-comIA.git
+
+Quero que você crie um README.md que explique:
+
+- O tema e o objetivo, na frase que você escreveu no começo;
+- As fontes que entraram, e por que você confia nelas;
+- A diretriz de comportamento que você deu ao notebook;
+- As perguntas que você fez, o que ele respondeu e de quais fontes;
+- O link do notebook compartilhado.
+
+Antes de submeter o README.md, confira:
+
+- Cada resposta citada no README mostra de qual fonte veio;
+- O notebook abre pelo link, e nenhuma fonte tem dado pessoal ou material que você não pode compartilhar;
+- Todo arquivo citado no README existe e tem conteúdo;
+- O link enviado é o do repositório, não o do notebook;
+- O repositório está na sua conta e público;
+- O nome do repositório ficou legível, em minúsculas e sem acento.

@@ -1,0 +1,319 @@
+# ELDERVORA — ATUALIZAÇÃO TÉCNICA v0.5
+## Ajustes operacionais para preparação do desenvolvimento
+
+Esta atualização complementa a versão 0.4 do planejamento de Eldervora e serve para tirar as ambiguidades operacionais antes de implementar as Fases 1 e 2.
+
+As decisões abaixo passam a fazer parte do TDD.md e do TASKS.md.
+
+---
+
+# 1. Configuração oficial do InputMap — Fase 1
+
+Todos os scripts de entrada do jogo devem usar exclusivamente as ações definidas no InputMap do Godot.
+
+Nenhum nome alternativo para a mesma função pode ser criado sem antes atualizar o TDD.md.
+
+## 1.1 Ações e controles
+
+| Ação | Teclas / Entrada | Função |
+|---|---|---|
+| `move_forward` | W | Movimentar para frente |
+| `move_backward` | S | Movimentar para trás |
+| `move_left` | A | Movimentar para a esquerda |
+| `move_right` | D | Movimentar para a direita |
+| `jump` | Space | Pular |
+| `sprint` | Shift esquerdo | Correr |
+| `interact` | E | Interagir com objetos |
+| `camera_capture` | Botão esquerdo do mouse | Capturar o mouse |
+| `camera_release` | Esc | Liberar o mouse |
+| `camera_zoom_in` | Scroll para cima | Aproximar a câmera |
+| `camera_zoom_out` | Scroll para baixo | Afastar a câmera |
+
+## 1.2 Regras de implementação
+
+- O movimento deve usar as ações do InputMap, nunca verificações diretas de teclas dentro dos scripts.
+- A câmera deve usar o movimento relativo do mouse somente quando o cursor estiver capturado.
+- A tecla Esc deve liberar o cursor.
+- O clique esquerdo deve capturar novamente o cursor quando estiver liberado.
+- O zoom deve respeitar distância mínima e máxima configuráveis.
+- A sensibilidade da câmera e a velocidade do zoom devem ser configuráveis.
+- A câmera deve evitar atravessar paredes e objetos sólidos quando essa funcionalidade for implementada.
+
+**Observação:** o InputMap é configurado no próprio projeto e documentado no TDD.md. Esse registro funciona como contrato para todos os agentes de código.
+
+---
+
+# 2. Definição da HUD e teste de interação — Fase 1
+
+A HUD inicial é simples de propósito. Ela existe para validar a interface e os sistemas básicos, e funcionalidades de fases posteriores ficam de fora.
+
+## 2.1 Elementos da HUD
+
+A `hud.tscn` conterá somente:
+
+1. Barra de resistência:
+   - Exibe a resistência atual do jogador.
+   - Atualiza conforme o consumo durante a corrida.
+   - Atualiza durante a recuperação.
+   - Usa valores fornecidos pelo sistema de resistência do jogador.
+
+2. Aviso de interação:
+   - Exibe uma mensagem quando o jogador estiver próximo de um objeto interativo.
+   - Exemplo: "Pressione E para interagir".
+   - Permanece oculto quando não houver objeto interativo válido.
+   - Pode apresentar o nome ou a descrição curta do objeto.
+
+## 2.2 Elementos expressamente fora do escopo
+
+Não implementar nesta fase:
+
+- Barra de saúde.
+- Inventário.
+- Barra de fome ou sede.
+- Indicadores de temperatura.
+- Equipamentos.
+- Interface de criaturas.
+- Menus de crafting.
+- Sistema de missões.
+
+Cada um entra só quando o sistema correspondente for desenvolvido.
+
+## 2.3 Objeto de teste de interação
+
+O ambiente `test_world.tscn` deve conter um objeto simples para validar o `interaction_component.gd`.
+
+Objeto sugerido: `test_interactable.tscn`.
+
+Estrutura:
+
+```text
+TestInteractable (StaticBody3D)
+├── MeshInstance3D
+├── CollisionShape3D
+└── InteractionArea (Area3D)
+    └── CollisionShape3D
+```
+
+Comportamento esperado:
+
+1. O jogador se aproxima do objeto.
+2. A área de interação detecta sua presença.
+3. A HUD apresenta "Pressione E para interagir".
+4. O jogador pressiona E.
+5. O objeto executa uma ação simples.
+6. O sistema registra uma mensagem no Output, por exemplo: "Objeto de teste ativado".
+7. O aviso de interação desaparece ou é atualizado conforme o jogador se afasta.
+
+A implementação deve usar o sistema de interação definido para o projeto, sem criar dependências de inventário, crafting, missões ou outros sistemas futuros.
+
+---
+
+# 3. NavigationRegion3D e NavigationMesh — Fase 2
+
+A navegação do Fyrn exige uma região navegável válida no ambiente de teste.
+
+Só colocar um `NavigationAgent3D` na criatura não basta.
+
+## 3.1 Estrutura do ambiente de teste
+
+A cena `fyrn_test_environment.tscn` deve possuir:
+
+```text
+FyrnTestEnvironment (Node3D)
+├── Ground (StaticBody3D)
+│   ├── MeshInstance3D
+│   └── CollisionShape3D
+├── NavigationRegion3D
+│   └── NavigationMesh
+├── Player
+├── Fyrn
+├── TestObjects
+└── Environment
+```
+
+## 3.2 Configuração da navegação
+
+- Criar uma `NavigationRegion3D`.
+- Associar uma `NavigationMesh` à região.
+- Configurar os parâmetros de navegação para compatibilidade com o tamanho e a colisão do Fyrn.
+- Gerar ou fazer o bake da NavigationMesh sobre a superfície navegável.
+- Garantir que o piso esteja incluído na geometria considerada para a navegação.
+- Verificar se a região está ativa e sincronizada antes de solicitar movimentação ao agente.
+
+## 3.3 Critérios de validação
+
+O Fyrn deve:
+
+- Encontrar um caminho até o jogador.
+- Desviar de obstáculos incluídos na navegação.
+- Parar quando atingir a distância configurada.
+- Retomar o acompanhamento quando o jogador se afastar.
+- Não tentar navegar fora da região válida.
+- Não apresentar erros de navegação durante a execução.
+
+A `NavigationRegion3D` pertence ao ambiente, não à criatura. O `NavigationAgent3D` pertence à criatura.
+
+Essa separação deve ser preservada na arquitetura.
+
+---
+
+# 4. Preparação do repositório antes da Fase 1
+
+Preparar o repositório passa a ser uma etapa obrigatória, antes de qualquer implementação do jogo.
+
+Ela recebe o nome de Fase 0 — Fundação do Projeto.
+
+## 4.1 Estrutura inicial
+
+```text
+Eldervora/
+├── .git/
+├── .gitignore
+├── AGENTS.md
+├── README.md
+└── docs/
+    ├── MASTER_DOCUMENT.md
+    ├── GAME_BRIEF.md
+    ├── GDD.md
+    ├── TDD.md
+    ├── ART_DIRECTION.md
+    ├── CIVILIZATION_BIBLE.md
+    ├── CREATURE_BIBLE.md
+    ├── BLUEPRINT_SYSTEM.md
+    ├── PUZZLE_SYSTEM.md
+    ├── TASKS.md
+    ├── BUG_LOG.md
+    └── REGRESSION_TESTS.md
+```
+
+Os arquivos precisam existir de fato no repositório. Citar o nome numa conversa ou deixar o arquivo só no NotebookLM não conta.
+
+## 4.2 Git e versionamento
+
+Inicializar o Git na raiz do projeto.
+
+Criar um `.gitignore` apropriado para Godot 4, incluindo pelo menos:
+
+```gitignore
+# Godot 4
+.godot/
+
+# Exportações
+/export.cfg
+/export_presets.cfg
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+```
+
+**Observação:** se alguma configuração de exportação precisar ser compartilhada entre colaboradores, a decisão de versionar ou não o `export_presets.cfg` tem que ser tomada explicitamente. Arquivo necessário para colaborar não entra no `.gitignore` por padrão.
+
+## 4.3 Arquivo AGENTS.md
+
+Criar `AGENTS.md` na raiz do repositório.
+
+Ele funciona como orientação permanente para qualquer agente de programação que trabalhe no projeto.
+
+Conteúdo obrigatório:
+
+### Identidade do projeto
+- Nome: Eldervora: Além dos Reinos Perdidos.
+- Engine: Godot 4.x.
+- Linguagem: GDScript tipado.
+- Plataforma inicial: PC (Steam).
+- Estilo visual: 3D low-poly estilizado.
+- Modo inicial: single-player.
+
+### Regras de desenvolvimento
+1. Consultar a documentação pertinente em `docs/` antes de implementar funcionalidades.
+2. Considerar o TDD.md como referência técnica oficial.
+3. Considerar o GDD.md como referência de regras e funcionalidades do jogo.
+4. Não inventar mecânicas ou sistemas sem aprovação.
+5. Não duplicar funcionalidades ou componentes existentes.
+6. Usar GDScript tipado.
+7. Priorizar componentes reutilizáveis e responsabilidades bem definidas.
+8. Usar Resources para dados configuráveis de criaturas, itens, habilidades e receitas.
+9. Separar lógica de jogo, apresentação visual e dados.
+10. Respeitar a compatibilidade com Godot 4.x.
+11. Evitar dependências desnecessárias.
+12. Considerar desempenho, escalabilidade e manutenção desde a arquitetura inicial.
+13. Não implementar funcionalidades de fases futuras sem autorização.
+
+### Regras de execução
+Antes de modificar arquivos:
+- Identificar os arquivos envolvidos.
+- Verificar dependências.
+- Consultar as tarefas relacionadas.
+- Informar possíveis conflitos com a arquitetura existente.
+
+Ao concluir:
+- Informar os arquivos criados ou alterados.
+- Descrever o que foi implementado.
+- Informar quais testes foram executados.
+- Apontar erros e limitações.
+- Identificar dependências e tarefas pendentes.
+
+Uma tarefa só pode ser marcada como concluída depois de sua implementação e validação.
+
+---
+
+# 5. Atualização do TASKS.md
+
+Adicionar uma Fase 0 antes da Fase 1.
+
+## Fase 0 — Fundação do Projeto
+
+| ID | Tarefa | Critério de conclusão |
+|---|---|---|
+| F0-01 | Criar repositório Git | Repositório inicializado |
+| F0-02 | Criar `.gitignore` | Arquivos temporários e `.godot/` ignorados |
+| F0-03 | Criar estrutura `docs/` | Diretórios e arquivos Markdown criados |
+| F0-04 | Consolidar documentação | Documentos preenchidos e consistentes |
+| F0-05 | Criar `AGENTS.md` | Regras de desenvolvimento documentadas |
+| F0-06 | Criar `README.md` | Identidade e instruções iniciais registradas |
+| F0-07 | Criar primeiro commit | Fundação versionada no Git |
+
+## Ajustes nas tarefas da Fase 1
+
+Adicionar aos critérios de conclusão:
+
+- F1-01: projeto Godot criado e InputMap configurado conforme o TDD.md.
+- F1-10: HUD contém somente barra de resistência e aviso de interação.
+- F1-11: objeto de teste interativo implementado.
+- F1-12: interação validada pela aproximação, exibição do prompt e acionamento da tecla E.
+
+Confira a numeração atual das tarefas para não duplicar IDs nem mudar dependências sem querer.
+
+## Ajustes nas tarefas da Fase 2
+
+- F2-07: criar e configurar a `NavigationRegion3D` e sua `NavigationMesh` no ambiente de teste.
+- F2-08: configurar o `NavigationAgent3D` do Fyrn.
+- Validar o bake, a sincronização e a navegação antes de avançar para comportamentos mais complexos.
+
+---
+
+# 6. Regra de controle documental
+
+A versão 0.5 complementa a versão 0.4 e não elimina decisões anteriores.
+
+Em caso de divergência:
+
+1. A documentação oficial do repositório prevalece sobre instruções antigas de conversas.
+2. O TDD.md define a implementação técnica.
+3. O GDD.md define as regras de gameplay.
+4. O TASKS.md define a sequência e os critérios de conclusão.
+5. O AGENTS.md define as regras gerais para agentes de programação.
+
+Alterações em decisões aprovadas devem ser documentadas antes de serem implementadas.
+
+**Resultado esperado:** quando a Fase 1 começar, o projeto já tem repositório versionado, documentação em arquivo, regras para agentes e contratos técnicos para entrada, HUD e interação. Na Fase 2, já existe um ambiente de navegação válido para testar o Fyrn acompanhando o jogador.

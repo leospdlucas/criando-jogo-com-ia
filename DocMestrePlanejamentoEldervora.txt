@@ -1,0 +1,1337 @@
+# ELDERVORA: ALÉM DOS REINOS PERDIDOS
+## Documento-Mestre de Planejamento e Pré-Produção
+
+**Versão:** 0.3 (Consolidada)  
+**Status:** Conceito e pré-produção  
+**Engine:** Godot 4.x  
+**Linguagem:** GDScript tipado  
+**Plataforma inicial:** PC (Steam)  
+**Modo inicial:** Single-player  
+**Desenvolvimento:** Solo, com apoio de ferramentas de IA  
+**Direção artística:** 3D low-poly estilizado
+
+---
+
+# 1. VISÃO GERAL DO JOGO
+
+## 1.1 Conceito
+
+**Eldervora: Além dos Reinos Perdidos** é um jogo de aventura, exploração, sobrevivência, construção, domesticação de criaturas e descoberta arqueológica, ambientado em um planeta fantástico que guarda os vestígios de antigas civilizações.
+
+O planeta tem regiões naturais, criaturas extraordinárias, ruínas monumentais e tecnologias esquecidas. Muito antes de o jogador chegar, várias civilizações viveram ali, cada uma com sua própria organização política, cultura, religião, ciência, tecnologia, economia e jeito de se relacionar com as criaturas.
+
+Essas sociedades desapareceram, mas deixaram construções, inscrições, placas de pedra, pergaminhos, armas, ferramentas, instrumentos, artefatos e registros espalhados pelo planeta.
+
+O jogador explora esses lugares, interpreta o que encontra, descobre a história dos povos antigos e recupera conhecimentos que mudam o rumo da própria jornada.
+
+Entre as descobertas estão os **blueprints**: projetos e conhecimentos técnicos que liberam construções, equipamentos, ferramentas, armas, mecanismos, estações de produção, recursos para domesticação e equipamentos para montaria.
+
+Os conhecimentos mais importantes, porém, ficam protegidos por mecanismos e puzzles criados pelas antigas civilizações. Para recuperá-los, o jogador precisa observar o ambiente, ler as pistas, ligar uma informação a outra e resolver os desafios.
+
+Em paralelo, o jogador pode encontrar, domesticar e desenvolver as criaturas de Eldervora, e dar uma função a cada uma. Algumas ajudam na produção, na defesa, na exploração e no transporte. Outras servem de montaria, desde que o corpo e o comportamento permitam.
+
+**Proposta central:** explorar um mundo desconhecido, estabelecer vínculos com suas criaturas, reconstruir conhecimentos perdidos e desvendar o destino das civilizações que moldaram aquele planeta.
+
+## 1.2 Identidade do jogo
+
+**Nome:** Eldervora: Além dos Reinos Perdidos.
+
+**Frase de identidade:**
+
+"O passado deixou suas marcas. As criaturas guardaram seus segredos. Cabe a você descobrir o que restou dos reinos perdidos."
+
+## 1.3 Diferencial
+
+O diferencial de Eldervora está em juntar seis experiências:
+
+1. Exploração de um planeta repleto de regiões desconhecidas e ruínas.
+2. Descoberta arqueológica e narrativa ambiental sobre civilizações desaparecidas.
+3. Puzzles e desafios tecnológicos para recuperar conhecimentos antigos.
+4. Domesticação, desenvolvimento e uso de criaturas.
+5. Construção de uma base, produção e automação com auxílio das criaturas.
+6. Recuperação de tecnologias antigas por meio de artefatos e blueprints.
+
+A exploração precisa valer nos dois sentidos, narrativo e funcional. Descobrir uma ruína pode revelar um pedaço da história do mundo e, no mesmo momento, abrir uma nova possibilidade de gameplay.
+
+---
+
+# 2. UNIVERSO E HISTÓRIA
+
+## 2.1 O planeta Eldervora
+
+Eldervora é um planeta de ecossistemas variados, habitado por criaturas com capacidades extraordinárias.
+
+No passado, civilizações diferentes cresceram em regiões diferentes. Umas ergueram cidades monumentais. Outras fundaram centros religiosos e de conhecimento, e houve as que organizaram a sociedade inteira em torno da guerra, da defesa do território e da expansão.
+
+Cada povo deixou marcas próprias na paisagem, na arquitetura, nos objetos e nas tecnologias que usava.
+
+Quando essas civilizações sumiram, as cidades ficaram abandonadas, muitas estruturas foram destruídas ou soterradas e a natureza tomou de volta boa parte do território.
+
+Mas nem tudo desapareceu.
+
+Algumas estruturas ainda funcionam. Há mecanismos que reagem à presença de certas criaturas e artefatos que guardam informações sobre os antigos habitantes.
+
+## 2.2 As civilizações perdidas
+
+As civilizações antigas serão um dos principais elementos narrativos do jogo.
+
+Cada civilização deve possuir:
+
+- Identidade cultural e estética própria.
+- Organização política e social.
+- Estrutura econômica e comercial.
+- Desenvolvimento científico.
+- Tecnologias características.
+- Crenças, tradições e práticas religiosas.
+- Arquitetura e engenharia próprias.
+- Relação específica com as criaturas.
+- Motivos para seu surgimento, desenvolvimento e desaparecimento.
+- Sistemas próprios de proteção de conhecimentos e tecnologias.
+
+### Especializações das civilizações
+
+Como ponto de partida, as civilizações podem ser organizadas em torno de três grandes eixos de especialização.
+
+**A. Civilizações da Cultura**
+
+Características:
+- Conhecimento, arte, arquitetura e preservação histórica.
+- Bibliotecas, observatórios, centros de estudo e oficinas.
+- Instrumentos científicos, registros e tecnologias de comunicação.
+- Desenvolvimento de métodos de pesquisa e preservação do conhecimento.
+
+Possíveis blueprints:
+- Construções especializadas.
+- Instrumentos científicos.
+- Bibliotecas e sistemas de armazenamento de conhecimento.
+- Máquinas de pesquisa.
+- Ferramentas avançadas de produção.
+
+Possíveis puzzles:
+- Interpretar registros históricos.
+- Decifrar linguagens e símbolos.
+- Organizar sequências de conhecimento.
+- Reconstruir instrumentos científicos.
+- Relacionar informações encontradas em diferentes documentos.
+
+**B. Civilizações da Religião**
+
+Características:
+- Crenças, rituais, tradições e interpretações sobre a origem do planeta.
+- Templos, santuários, monumentos e locais cerimoniais.
+- Artefatos simbólicos e mecanismos associados a conhecimentos antigos.
+- Relações entre espiritualidade, natureza e criaturas.
+
+Possíveis blueprints:
+- Artefatos cerimoniais.
+- Dispositivos energéticos.
+- Estruturas de ressonância.
+- Mecanismos de interação com determinadas criaturas.
+- Construções especiais.
+
+Possíveis puzzles:
+- Identificar símbolos e padrões cerimoniais.
+- Posicionar artefatos em altares.
+- Alinhar estruturas com fontes de energia.
+- Interpretar inscrições e narrativas mitológicas.
+- Resolver desafios relacionados a rituais e tradições.
+
+**C. Civilizações da Guerra**
+
+Características:
+- Defesa territorial, estratégia militar e expansão.
+- Fortalezas, arenas, arsenais e instalações defensivas.
+- Armas, armaduras, equipamentos de combate e tecnologias militares.
+- Desenvolvimento de sistemas de proteção e combate com criaturas.
+
+Possíveis blueprints:
+- Armamentos.
+- Fortificações.
+- Equipamentos defensivos.
+- Armas para criaturas.
+- Equipamentos militares especializados.
+
+Possíveis puzzles:
+- Desativar sistemas de defesa.
+- Manipular mecanismos de fortalezas.
+- Resolver sequências de armadilhas.
+- Ativar sistemas de segurança.
+- Usar estratégias para atravessar instalações militares.
+
+Essas categorias indicam a especialização dominante de cada povo, e nenhuma sociedade se resume a ela. Uma civilização militar também pode ter religião, cultura, comércio e ciência. O que a diferencia é o peso que deu a um desses eixos na forma de se organizar.
+
+O mundo pode ter várias civilizações, cada uma com história e identidade próprias. A quantidade de povos não fica presa aos três eixos acima.
+
+A história de cada povo deve mostrar suas conquistas, seus conflitos e contradições, como se relacionava com os outros povos e em que circunstâncias desapareceu.
+
+**Diretriz narrativa:** não decidir de antemão que todas as civilizações sumiram pelo mesmo motivo. A investigação pode revelar causas diferentes, de conflitos internos e catástrofes a decisões tecnológicas e acontecimentos ainda desconhecidos.
+
+## 2.3 Arqueologia e descoberta histórica
+
+As ruínas serão locais de exploração e investigação.
+
+O jogador pode encontrar:
+
+- Placas de pedra com inscrições.
+- Pergaminhos e manuscritos.
+- Livros e registros preservados.
+- Armas e armaduras antigas.
+- Ferramentas e instrumentos científicos.
+- Relíquias religiosas e culturais.
+- Máquinas e mecanismos danificados.
+- Fragmentos tecnológicos.
+- Mapas e registros geográficos.
+- Artefatos energéticos.
+- Fragmentos de blueprints.
+- Blueprints completos.
+
+Os objetos terão diferentes níveis de importância.
+
+Uns servem só de ambientação, outros contam parte da história, e alguns têm uso direto na progressão.
+
+A descoberta de um artefato pode:
+
+1. Revelar informações sobre uma civilização.
+2. Registrar uma descoberta no diário ou códice do jogador.
+3. Desbloquear uma missão ou local de investigação.
+4. Fornecer um recurso raro.
+5. Revelar um fragmento ou blueprint.
+6. Ativar um mecanismo ou estrutura antiga.
+7. Abrir acesso a uma nova área.
+
+A investigação deve ser gradual. Nem todo documento aparece inteiro, e algumas informações só se completam quando o jogador junta pistas diferentes.
+
+## 2.4 Mistério central
+
+Aos poucos, a narrativa deve responder a perguntas como:
+
+- O que aconteceu com as antigas civilizações?
+- Por que diferentes povos desapareceram?
+- Qual era a verdadeira origem das tecnologias antigas?
+- Qual era a relação entre os habitantes e as criaturas?
+- As criaturas herdaram capacidades das antigas civilizações ou foram elas que possibilitaram o desenvolvimento tecnológico daqueles povos?
+- Existem estruturas ou forças que ainda influenciam o planeta?
+- O desaparecimento das civilizações está relacionado a um acontecimento comum?
+
+A narrativa chega ao jogador principalmente pela exploração, pelos ambientes, pelos objetos, pelas criaturas e pelos registros encontrados. Longas cenas cinematográficas não devem ser o único recurso.
+
+---
+
+# 3. EXPLORAÇÃO E PROGRESSÃO ARQUEOLÓGICA
+
+A exploração será um dos principais motores de progressão.
+
+O jogador deve ter motivos para investigar regiões distantes, cavernas, cidades abandonadas, templos, fortalezas, instalações científicas e outros pontos de interesse.
+
+## 3.1 Estrutura das ruínas
+
+Cada complexo de ruínas deve apresentar:
+
+- Arquitetura característica da civilização responsável.
+- Elementos ambientais que indiquem sua antiga função.
+- Recursos e materiais próprios.
+- Registros históricos.
+- Desafios ambientais ou mecanismos.
+- Possíveis criaturas nativas ou associadas à região.
+- Recompensas de exploração.
+- Possibilidade de encontrar blueprints.
+- Puzzles e sistemas de segurança coerentes com a civilização.
+
+As ruínas podem ter níveis diferentes de complexidade, de pequenos postos abandonados a grandes cidades e instalações subterrâneas.
+
+## 3.2 Categorias de ruínas
+
+As ruínas podem ser classificadas por sua antiga função:
+
+- Centros culturais e científicos.
+- Templos e santuários.
+- Fortalezas e instalações militares.
+- Cidades comerciais.
+- Centros industriais.
+- Instalações energéticas.
+- Laboratórios.
+- Bibliotecas e arquivos.
+- Complexos subterrâneos.
+- Estruturas de pesquisa sobre criaturas.
+
+Essa classificação ajuda a decidir onde ficam artefatos, puzzles e blueprints no mapa.
+
+---
+
+# 4. SISTEMA DE PUZZLES ARQUEOLÓGICOS
+
+## 4.1 Conceito
+
+Os conhecimentos tecnológicos mais importantes das antigas civilizações não vão estar largados em baús ou em cima de mesas.
+
+Para recuperar esses projetos, o jogador precisa investigar os ambientes, interpretar pistas e resolver os puzzles deixados pelos povos que viveram em Eldervora.
+
+Esses povos protegiam o que sabiam com mecanismos, enigmas, sistemas de segurança e desafios que exigiam raciocínio, observação e entendimento das próprias tecnologias.
+
+Cada descoberta importante deve representar uma conquista do jogador.
+
+Os puzzles fazem parte da história, da arquitetura e da tecnologia de cada civilização.
+
+## 4.2 Tipos de puzzles
+
+O jogador pode precisar:
+
+- Interpretar símbolos e inscrições antigas.
+- Organizar peças em uma sequência correta.
+- Ativar mecanismos na ordem adequada.
+- Redirecionar energia entre estruturas.
+- Alinhar elementos arquitetônicos.
+- Identificar padrões em placas ou monumentos.
+- Combinar artefatos encontrados em diferentes locais.
+- Manipular mecanismos físicos.
+- Usar habilidades de determinadas criaturas.
+- Resolver enigmas relacionados à história da civilização.
+- Restaurar sistemas tecnológicos danificados.
+- Descobrir combinações de símbolos.
+- Relacionar registros históricos a elementos do ambiente.
+
+Os desafios devem variar conforme a cultura e a especialização da civilização responsável pela ruína.
+
+## 4.3 Puzzles específicos por civilização
+
+**Civilizações da Cultura**
+- Decifrar linguagens e símbolos.
+- Reconstruir sequências de informações.
+- Relacionar documentos e registros.
+- Restaurar instrumentos científicos.
+- Resolver problemas de lógica e observação.
+
+**Civilizações da Religião**
+- Interpretar inscrições e símbolos.
+- Posicionar artefatos em altares.
+- Alinhar estruturas com fontes de energia.
+- Reproduzir sequências cerimoniais.
+- Compreender representações mitológicas.
+
+**Civilizações da Guerra**
+- Desativar sistemas de defesa.
+- Manipular mecanismos de fortalezas.
+- Resolver sequências de armadilhas.
+- Ativar mecanismos de segurança.
+- Planejar caminhos para atravessar instalações protegidas.
+
+Uma ruína pode combinar diferentes tipos de desafios. As categorias não devem limitar a criatividade dos puzzles.
+
+## 4.4 Progressão de dificuldade
+
+A dificuldade dos desafios deve subir de forma progressiva.
+
+**Puzzles iniciais**
+- Instruções visuais mais claras.
+- Poucas etapas.
+- Mecanismos simples.
+- Pistas encontradas nas proximidades.
+- Introdução às regras básicas de interação.
+
+**Puzzles intermediários**
+- Combinação de diferentes mecanismos.
+- Interpretação de mais de uma pista.
+- Necessidade de explorar diferentes salas.
+- Uso de ferramentas ou habilidades das criaturas.
+- Sequências com várias etapas.
+
+**Puzzles avançados**
+- Integração de diferentes sistemas tecnológicos.
+- Pistas espalhadas por áreas distintas.
+- Necessidade de relacionar informações históricas.
+- Mecanismos que exigem planejamento.
+- Combinação de conhecimentos recuperados anteriormente.
+
+**Puzzles lendários**
+- Desafios que envolvem grandes instalações ou complexos inteiros.
+- Interpretação de conhecimentos de uma civilização.
+- Uso de múltiplas habilidades ou criaturas.
+- Ativação de tecnologias ancestrais.
+- Descobertas que podem revelar informações importantes sobre o desaparecimento dos antigos povos.
+
+Os puzzles mais difíceis devem exigir uma compreensão maior das regras que o jogo apresentou, em vez de só levarem mais tempo.
+
+## 4.5 Pistas e justiça dos desafios
+
+O jogador precisa ter como resolver os puzzles sem cair em tentativa e erro excessiva.
+
+Para isso, podem existir:
+
+- Inscrições próximas aos mecanismos.
+- Símbolos repetidos em diferentes ambientes.
+- Pergaminhos com informações relevantes.
+- Representações visuais de sequências.
+- Registros históricos que expliquem o funcionamento de determinadas tecnologias.
+- Reações das criaturas diante de mecanismos específicos.
+- Pistas ambientais e sonoras.
+- Objetos que mostrem o antigo uso do mecanismo.
+
+As pistas devem fazer parte da exploração. Quem observa o ambiente e investiga os registros leva vantagem na hora de resolver os desafios.
+
+A dificuldade deve vir do raciocínio exigido, não da ausência de informações essenciais.
+
+## 4.6 Puzzles envolvendo criaturas
+
+Algumas estruturas antigas podem exigir habilidades específicas das criaturas.
+
+Exemplos:
+
+- Fyrn pode fornecer calor para ativar mecanismos térmicos.
+- Criaturas Nymora podem manipular água para alterar o funcionamento de estruturas.
+- Criaturas Terrak podem mover ou quebrar obstáculos minerais.
+- Criaturas Aeralis podem ativar mecanismos que dependam de correntes de ar.
+- Criaturas Sylva podem interagir com estruturas vegetais.
+- Criaturas Vektor podem conduzir energia ou ativar sistemas eletromagnéticos.
+
+Esses desafios devem levar o jogador a conhecer espécies diferentes e o que cada uma sabe fazer.
+
+Não tornar obrigatória a domesticação de uma criatura específica para todos os puzzles. Quando uma habilidade for necessária, deve existir uma solução alternativa ou uma indicação clara de como obtê-la.
+
+## 4.7 Recompensas dos puzzles
+
+A resolução de um puzzle pode resultar em:
+
+1. Desbloqueio de um blueprint completo.
+2. Recuperação de um fragmento de blueprint.
+3. Acesso a uma nova sala ou instalação.
+4. Ativação de uma máquina antiga.
+5. Recuperação de um artefato raro.
+6. Descoberta de registros históricos.
+7. Desbloqueio de uma missão ou região.
+8. Revelação de informações sobre uma civilização.
+9. Liberação de recursos raros.
+10. Ativação de uma estrutura que modifica o ambiente.
+
+Nem todo puzzle precisa terminar em blueprint. Alguns podem revelar partes importantes da narrativa ou abrir caminho para descobertas futuras.
+
+---
+
+# 5. SISTEMA DE BLUEPRINTS
+
+## 5.1 Conceito
+
+Os blueprints representam conhecimentos técnicos recuperados das antigas civilizações.
+
+Encontrar um projeto não entrega o item pronto. O blueprint libera a fabricação, que ainda pode pedir materiais, estações e recursos específicos.
+
+Um blueprint importante deve ser resultado de exploração, investigação e puzzles resolvidos.
+
+## 5.2 Raridade e dificuldade
+
+A raridade de um blueprint depende da sua utilidade, do impacto na progressão e da importância tecnológica.
+
+**Regra central: quanto mais útil e transformador for o blueprint, mais raro ele será e mais complexo será o puzzle necessário para recuperá-lo.**
+
+| Categoria | Utilidade | Dificuldade do puzzle |
+|---|---|---|
+| Comum | Ferramentas e construções básicas | Fácil |
+| Incomum | Melhorias de produção e equipamentos especializados | Fácil a intermediária |
+| Raro | Construções avançadas, equipamentos de criaturas e montarias | Intermediária a difícil |
+| Épico | Tecnologias avançadas, armamentos especiais e sistemas complexos | Difícil |
+| Lendário | Tecnologias ancestrais capazes de transformar a progressão | Muito difícil |
+
+A classificação é inicial e pode ser ajustada durante os testes.
+
+A raridade não deve depender só da dificuldade. Também entram na conta a importância histórica, a disponibilidade dos materiais e o impacto funcional do blueprint.
+
+## 5.3 Categorias de blueprints
+
+**Construção**
+- Edifícios.
+- Estações de produção.
+- Estruturas defensivas.
+- Armazenamento especializado.
+- Sistemas de irrigação.
+- Mecanismos e instalações energéticas.
+
+**Domesticação e criaturas**
+- Equipamentos para facilitar a domesticação.
+- Estruturas de contenção e cuidados.
+- Estações de treinamento.
+- Equipamentos de proteção.
+- Armas e acessórios para criaturas.
+
+**Montaria**
+- Selas específicas para determinadas espécies.
+- Equipamentos de condução e controle.
+- Proteções para o animal e para o jogador.
+- Melhorias de mobilidade e resistência.
+
+**Combate**
+- Armas para o jogador.
+- Armaduras.
+- Escudos e acessórios.
+- Armas e equipamentos compatíveis com criaturas.
+- Estruturas e mecanismos defensivos.
+
+**Tecnologia e produção**
+- Máquinas.
+- Ferramentas especializadas.
+- Sistemas de processamento.
+- Dispositivos de energia.
+- Mecanismos automatizados.
+
+## 5.4 Fragmentos de blueprints
+
+Alguns projetos podem estar incompletos ou divididos em fragmentos.
+
+Nesse caso, o jogador precisa achar as partes do projeto para reconstruir o conhecimento original.
+
+Os fragmentos podem estar:
+
+- Em diferentes salas de uma mesma ruína.
+- Em instalações distintas da mesma civilização.
+- Protegidos por puzzles independentes.
+- Em regiões diferentes do mapa.
+- Associados a registros históricos que expliquem seu uso.
+
+Essa mecânica vale principalmente para projetos raros e avançados, para que nem todo desbloqueio vire coleta repetitiva.
+
+## 5.5 Relação entre civilizações e blueprints
+
+Os projetos devem refletir a especialização e a história da civilização que os desenvolveu.
+
+Exemplos:
+
+- Cultura: instrumentos científicos, bibliotecas, sistemas de pesquisa e mecanismos de conhecimento.
+- Religião: artefatos cerimoniais, dispositivos energéticos e estruturas de ressonância.
+- Guerra: armamentos, fortificações, equipamentos defensivos e tecnologias militares.
+
+Assim o jogador reconhece de onde veio cada tecnologia e entende como os antigos povos usavam o que sabiam.
+
+## 5.6 Regras fundamentais
+
+1. Blueprints importantes devem ser conquistados por exploração e resolução de puzzles.
+2. Quanto maior a utilidade e o impacto do projeto, maior sua raridade e dificuldade de obtenção.
+3. A dificuldade deve aumentar progressivamente.
+4. Os desafios devem possuir pistas coerentes e solucionáveis.
+5. Alguns projetos podem exigir fragmentos encontrados em locais diferentes.
+6. A fabricação deve continuar exigindo materiais e estações adequadas.
+7. As criaturas podem ser necessárias para solucionar determinados desafios.
+8. As recompensas devem ter relação com a história e a especialização da civilização responsável.
+9. Não transformar todos os blueprints em recompensas de puzzles; alguns projetos simples podem ser encontrados em registros ou descobertos por outros meios.
+10. Evitar que a dificuldade dos puzzles dependa de informações que o jogo nunca apresentou.
+
+---
+
+# 6. CRIATURAS
+
+As criaturas estão no centro do universo e da experiência de jogo.
+
+Elas vão além de inimigos ou animais de estimação, com funções importantes na sobrevivência, na exploração, na produção, no combate e no transporte.
+
+## 6.1 Famílias de criaturas
+
+Nomes provisórios:
+
+- **Pyron:** afinidade térmica.
+- **Nymora:** afinidade hídrica.
+- **Terrak:** afinidade mineral.
+- **Aeralis:** afinidade atmosférica.
+- **Sylva:** afinidade orgânica.
+- **Vektor:** afinidade eletromagnética.
+
+As famílias podem apresentar espécies diferentes, com características, tamanhos, comportamentos e especializações próprias.
+
+Também podem existir criaturas com afinidades duplas ou características raras.
+
+## 6.2 Domesticação
+
+A domesticação deve exigir interação e resolução de desafios, em vez de depender apenas de um item ou de um processo instantâneo.
+
+Possibilidades:
+
+- Descobrir hábitos e preferências da criatura.
+- Observar seu comportamento.
+- Resolver desafios ambientais.
+- Usar recursos adequados.
+- Restaurar mecanismos relacionados à espécie.
+- Estabelecer confiança por meio de interações.
+
+A dificuldade e o método de domesticação devem variar conforme a espécie.
+
+Os blueprints podem desbloquear ferramentas, estruturas e equipamentos que facilitem ou ampliem as possibilidades de domesticação.
+
+## 6.3 Funções das criaturas
+
+As criaturas podem ser especializadas em:
+
+- Mineração.
+- Coleta de madeira.
+- Transporte.
+- Agricultura.
+- Irrigação.
+- Produção de calor.
+- Processamento de materiais.
+- Fabricação.
+- Defesa.
+- Exploração.
+- Reconhecimento.
+- Refrigeração.
+- Geração ou distribuição de energia.
+
+O jogador deve atribuir manualmente as tarefas, respeitando as capacidades de cada criatura.
+
+## 6.4 Montarias
+
+Algumas criaturas podem ser usadas como montarias.
+
+Essa possibilidade deve depender de características físicas, porte, comportamento e compatibilidade com o equipamento.
+
+O sistema pode incluir:
+
+- Selas específicas por espécie ou categoria.
+- Equipamentos de montaria.
+- Diferentes velocidades e capacidades de deslocamento.
+- Restrições de terreno.
+- Resistência e energia.
+- Habilidades especiais de locomoção.
+- Possibilidade de transportar cargas.
+
+As selas e equipamentos podem ser desbloqueados por blueprints encontrados nas ruínas.
+
+Nem toda criatura deve ser montável. Essa limitação ajuda a preservar a identidade de cada espécie e cria objetivos de descoberta.
+
+## 6.5 Equipamentos e armas para criaturas
+
+Algumas criaturas podem usar equipamentos próprios, desde que sua anatomia e comportamento permitam.
+
+Exemplos:
+
+- Proteções corporais.
+- Armaduras.
+- Acessórios defensivos.
+- Equipamentos de montaria.
+- Armas ou módulos ofensivos.
+- Melhorias relacionadas à afinidade elemental.
+
+Os equipamentos devem respeitar a biologia de cada criatura. Nem toda espécie deve virar uma plataforma de armas igual às outras.
+
+---
+
+# 7. PRIMEIRA CRIATURA: FYRN
+
+**Nome provisório:** Fyrn  
+**Família:** Pyron  
+**Afinidade:** Térmica
+
+Fyrn será a primeira criatura desenvolvida como referência para os sistemas de domesticação, relacionamento, combate e trabalho.
+
+## 7.1 Identidade visual
+
+- Corpo compacto.
+- Cabeça relativamente grande.
+- Cristais térmicos nas costas.
+- Núcleo luminoso no peito.
+- Estruturas minerais e pequenos chifres.
+- Cauda curta com cristal.
+- Olhos expressivos.
+- Aparência orgânica e mineral, sem estética excessivamente robótica.
+
+Paleta:
+
+- Marrom vulcânico.
+- Laranja queimado.
+- Amarelo dourado.
+- Cinza basáltico.
+- Energia branco-amarelada.
+
+## 7.2 Personalidade
+
+Curioso, inicialmente desconfiado, mas capaz de desenvolver vínculo com o jogador.
+
+## 7.3 Habilidades
+
+- **Pulso Térmico:** ataque de energia térmica.
+- **Sensibilidade Ancestral:** percepção de mecanismos ou vestígios tecnológicos.
+- **Chama de Serviço:** fornece calor para estações compatíveis.
+- **Defesa Instintiva:** reage a ameaças próximas.
+
+## 7.4 Domesticação
+
+A domesticação deve envolver observação e um desafio ambiental relacionado à energia térmica.
+
+O jogador pode precisar:
+
+1. Encontrar uma instalação antiga.
+2. Identificar um recurso energético.
+3. Ativar mecanismos.
+4. Direcionar energia.
+5. Evitar a sobrecarga da instalação.
+6. Estabelecer contato com Fyrn.
+
+## 7.5 Combate
+
+Sistema híbrido: comandos do jogador combinados com comportamento autônomo.
+
+Comandos iniciais:
+
+- Seguir.
+- Aguardar.
+- Defender.
+- Atacar.
+- Retornar.
+
+A autonomia deve permitir reações coerentes, como defender-se de ameaças imediatas, recuar quando estiver incapacitado ou em perigo e retornar ao jogador.
+
+## 7.6 Trabalho
+
+Fyrn será especializado em atividades térmicas.
+
+O jogador pode colocá-lo manualmente numa estação compatível. A estação cuida do processamento, e Fyrn entra com a energia térmica necessária.
+
+## 7.7 Relacionamento
+
+O desenvolvimento da relação deve considerar:
+
+- **Afinidade:** qualidade do vínculo e resposta aos comandos.
+- **Experiência:** desenvolvimento de capacidades.
+- **Cuidados:** recuperação, disponibilidade e estabilidade.
+
+Esses atributos não devem virar três barras que medem a mesma coisa. Cada um representa uma dimensão diferente do relacionamento e da evolução da criatura.
+
+## 7.8 Animações essenciais
+
+- Idle.
+- Walk.
+- Run.
+- Follow.
+- Attack.
+- Thermal Pulse.
+- Damage.
+- Stagger.
+- Defeated.
+- Work.
+- Rest.
+- Interact.
+- Tame.
+
+---
+
+# 8. CONSTRUÇÃO, PRODUÇÃO E BASE
+
+O jogador pode estabelecer uma base para armazenar recursos, fabricar itens, cuidar das criaturas e desenvolver novas tecnologias.
+
+O sistema deve incluir:
+
+- Construções modulares.
+- Estações de fabricação.
+- Armazenamento.
+- Agricultura.
+- Processamento de materiais.
+- Defesa.
+- Instalações energéticas.
+- Estruturas especializadas para criaturas.
+
+O que dá para construir depende dos materiais disponíveis e dos conhecimentos já desbloqueados.
+
+Os blueprints recuperados das civilizações antigas ampliam aos poucos as opções de construção.
+
+As criaturas podem contribuir para o funcionamento das instalações, respeitando suas especializações.
+
+## 8.1 Progressão tecnológica
+
+A evolução da base pode ser dividida em etapas:
+
+**Etapa 1 — Sobrevivência**
+- Construções simples.
+- Ferramentas básicas.
+- Armazenamento inicial.
+- Produção rudimentar.
+
+**Etapa 2 — Estabelecimento**
+- Estruturas permanentes.
+- Estações de produção.
+- Domesticação e uso de criaturas.
+- Agricultura e processamento.
+
+**Etapa 3 — Especialização**
+- Equipamentos avançados.
+- Produção especializada.
+- Melhorias nas instalações.
+- Automação inicial.
+
+**Etapa 4 — Tecnologia ancestral**
+- Recuperação de blueprints raros.
+- Máquinas antigas.
+- Sistemas energéticos avançados.
+- Equipamentos especiais.
+
+**Etapa 5 — Integração**
+- Combinação de tecnologias recuperadas.
+- Sistemas produtivos avançados.
+- Construções complexas.
+- Integração entre criaturas e tecnologia ancestral.
+
+---
+
+# 9. INVENTÁRIO, CRAFTING E ECONOMIA
+
+O inventário deve permitir armazenar recursos, equipamentos, artefatos, registros e itens fabricáveis.
+
+O crafting deve usar receitas desbloqueadas por conhecimento, exploração e blueprints.
+
+Cada receita pode exigir:
+
+- Materiais.
+- Quantidades específicas.
+- Uma estação compatível.
+- Energia ou processamento.
+- Conhecimentos previamente desbloqueados.
+
+A economia pode começar simples, só com recursos e produção. Comércio, moedas e relações econômicas entre regiões ficam para depois, e só entram se melhorarem a experiência.
+
+Já a economia das antigas civilizações aparece principalmente em registros, ruínas, rotas comerciais, estruturas e objetos encontrados.
+
+---
+
+# 10. COMBATE E SOBREVIVÊNCIA
+
+O jogador deve enfrentar criaturas hostis, ameaças ambientais e desafios associados às ruínas.
+
+O combate pode envolver:
+
+- Armas de curta distância.
+- Armas de longa distância.
+- Equipamentos defensivos.
+- Habilidades especiais.
+- Criaturas companheiras.
+- Armas e acessórios compatíveis com determinadas criaturas.
+
+O sistema de sobrevivência pode considerar:
+
+- Saúde.
+- Energia.
+- Resistência.
+- Alimentação.
+- Hidratação.
+- Condições ambientais.
+
+Esses sistemas só se justificam se trouxerem decisões relevantes para o gameplay. Nada de encher a tela de barras e necessidades que só interrompem a exploração sem dar nenhuma escolha interessante.
+
+---
+
+# 11. MUNDO E BIOMAS
+
+O mundo deve ser dividido em regiões com identidade visual, recursos, criaturas e vestígios históricos próprios.
+
+Cada bioma pode conter:
+
+- Recursos naturais.
+- Espécies específicas.
+- Ruínas de uma ou mais civilizações.
+- Pontos de interesse.
+- Desafios ambientais.
+- Estruturas antigas.
+- Recursos raros.
+- Segredos e descobertas.
+
+A distribuição das civilizações deve respeitar a geografia, os recursos naturais e as características de cada região.
+
+Exemplos de ambientes possíveis:
+
+- Florestas exuberantes.
+- Regiões vulcânicas.
+- Montanhas e cavernas.
+- Planícies.
+- Regiões alagadas.
+- Desertos.
+- Regiões costeiras.
+- Áreas de energia ancestral.
+
+O mapa inicial deve ser compacto e artesanal, com expansão gradual.
+
+Não começar com um mundo procedural gigantesco. Qualidade da exploração, boa distribuição dos pontos de interesse e narrativa amarrada ao gameplay pesam mais do que o tamanho do mapa.
+
+---
+
+# 12. DIREÇÃO ARTÍSTICA
+
+**Estilo:** 3D low-poly estilizado.
+
+O mundo deve transmitir a sensação de natureza exuberante convivendo com vestígios de tecnologias antigas.
+
+## 12.1 Contraste visual
+
+**Natureza**
+- Formas orgânicas.
+- Vegetação abundante.
+- Rochas e formações naturais.
+- Iluminação atmosférica.
+- Cores vivas e variações por bioma.
+
+**Tecnologia ancestral**
+- Geometria organizada.
+- Estruturas monumentais.
+- Superfícies minerais e metálicas.
+- Símbolos e inscrições.
+- Luzes energéticas.
+- Mecanismos e circuitos antigos.
+
+## 12.2 Identidade visual das civilizações
+
+Cada civilização deve possuir uma linguagem visual própria.
+
+Pela arquitetura, pelos materiais, pelos símbolos, pelos objetos e pelo jeito de organizar os espaços, o jogador deve reconhecer a origem de uma ruína antes mesmo de achar qualquer documento explicativo.
+
+A identidade visual deve ser refletida também nos puzzles, nos mecanismos e nos blueprints encontrados.
+
+## 12.3 Paleta inicial
+
+- Verde profundo: `#183D35`.
+- Verde vivo: `#79B99B`.
+- Ciano: `#39C9D7`.
+- Violeta: `#9276D9`.
+- Dourado: `#D7AD67`.
+
+A paleta é uma referência inicial, não uma regra para todos os biomas ou civilizações.
+
+---
+
+# 13. ÁUDIO E INTERFACE
+
+## 13.1 Áudio
+
+A identidade sonora deve contribuir para a sensação de descoberta.
+
+Elementos previstos:
+
+- Trilhas musicais por bioma.
+- Ambientes sonoros naturais.
+- Sons próprios para cada família de criaturas.
+- Efeitos de mecanismos antigos.
+- Áudio de interação com artefatos.
+- Sons de resolução de puzzles.
+- Alertas de perigo e combate.
+
+O áudio deve fornecer informações úteis ao jogador, principalmente durante a exploração e resolução de mecanismos.
+
+## 13.2 Interface
+
+A interface deve ser clara e responsiva.
+
+Elementos previstos:
+
+- Inventário.
+- Barra de status.
+- Interface de interação.
+- Comandos das criaturas.
+- Diário ou códice arqueológico.
+- Registro de civilizações descobertas.
+- Biblioteca de blueprints.
+- Mapa.
+- Interface de construção.
+- Interface de fabricação.
+- Indicadores de tarefas das criaturas.
+
+O diário ou códice deve permitir consultar registros históricos, pistas já descobertas e informações sobre os povos antigos.
+
+---
+
+# 14. TECNOLOGIA E FERRAMENTAS
+
+## 14.1 Ferramentas principais
+
+- Godot 4.x: engine.
+- GDScript tipado: programação.
+- Blender: modelagem, rigging e animação.
+- VS Code: edição de código.
+- Git e GitHub: versionamento e histórico do projeto.
+- Git LFS: gerenciamento de arquivos grandes quando necessário.
+- Krita: edição e criação de elementos visuais.
+- Audacity: edição de áudio.
+- ChatGPT: apoio técnico, arquitetura, programação, documentação e revisão.
+- NotebookLM: pesquisa, consulta e síntese de documentos e referências.
+
+O GitHub é a fonte oficial dos arquivos do projeto. O NotebookLM serve para consulta e não substitui o versionamento.
+
+## 14.2 Arquitetura técnica
+
+Usar:
+
+- `Resource` para dados de criaturas, itens, receitas, construções, habilidades, blueprints e civilizações.
+- `CharacterBody3D` para personagens e criaturas com movimentação física.
+- `NavigationAgent3D` para navegação.
+- `AnimationTree` para controle de animações.
+- `Area3D` para detecção e interação.
+- `Signals` para comunicação desacoplada.
+- Máquinas de estado finito (FSM) para comportamento das criaturas.
+
+A arquitetura deve separar dados, regras de gameplay e apresentação visual.
+
+## 14.3 Sistemas técnicos previstos
+
+- Sistema de inventário.
+- Sistema de crafting.
+- Sistema de construção.
+- Sistema de domesticação.
+- Sistema de relacionamento com criaturas.
+- Sistema de combate.
+- Sistema de tarefas das criaturas.
+- Sistema de exploração.
+- Sistema de interação com artefatos.
+- Sistema de puzzles.
+- Sistema de blueprints.
+- Sistema de registro arqueológico.
+- Sistema de persistência e salvamento.
+- Sistema de progressão tecnológica.
+
+## 14.4 Estrutura inicial de diretórios
+
+```text
+ELDERVORA/
+├── assets/
+│   ├── creatures/
+│   ├── environment/
+│   ├── civilizations/
+│   ├── ruins/
+│   ├── buildings/
+│   ├── items/
+│   ├── weapons/
+│   ├── audio/
+│   └── ui/
+├── scenes/
+│   ├── player/
+│   ├── creatures/
+│   ├── enemies/
+│   ├── world/
+│   ├── ruins/
+│   ├── buildings/
+│   ├── crafting/
+│   ├── puzzles/
+│   └── ui/
+├── scripts/
+│   ├── core/
+│   ├── player/
+│   ├── creatures/
+│   ├── ai/
+│   ├── inventory/
+│   ├── crafting/
+│   ├── building/
+│   ├── combat/
+│   ├── exploration/
+│   ├── archaeology/
+│   ├── puzzles/
+│   └── blueprints/
+├── data/
+│   ├── creatures/
+│   ├── items/
+│   ├── recipes/
+│   ├── buildings/
+│   ├── abilities/
+│   ├── civilizations/
+│   ├── blueprints/
+│   └── puzzles/
+├── shaders/
+├── tests/
+└── docs/
+    ├── GAME_BRIEF.md
+    ├── GDD.md
+    ├── TDD.md
+    ├── ART_DIRECTION.md
+    ├── CIVILIZATION_BIBLE.md
+    ├── CREATURE_BIBLE.md
+    ├── BLUEPRINT_SYSTEM.md
+    ├── PUZZLE_SYSTEM.md
+    ├── ROADMAP.md
+    ├── TASKS.md
+    ├── BUG_LOG.md
+    └── REGRESSION_TESTS.md
+```
+
+## 14.5 Performance e escalabilidade
+
+Considerar desde o início:
+
+- IA simplificada para criaturas distantes.
+- IA completa para criaturas próximas.
+- `MultiMeshInstance3D` para vegetação repetitiva.
+- Instanciamento de objetos.
+- Colisões simplificadas.
+- Atualizações de pathfinding controladas.
+- Carregamento por regiões.
+- Persistência de dados em vez de salvar cenas inteiras.
+- Profiling antes de otimizações complexas.
+
+O mundo deve ser desenvolvido de forma modular, permitindo expansão sem comprometer a performance.
+
+---
+
+# 15. ORGANIZAÇÃO DO CONHECIMENTO
+
+Os documentos do projeto devem ser mantidos de maneira independente e organizada.
+
+Documentos principais:
+
+**GAME_BRIEF.md**
+- Visão resumida e oficial do jogo.
+- Proposta central.
+- Diferenciais.
+- Escopo inicial.
+
+**GDD.md**
+- Regras, sistemas, mecânicas e experiência de gameplay.
+- Progressão.
+- Exploração.
+- Construção.
+- Combate.
+- Sobrevivência.
+- Criaturas.
+
+**TDD.md**
+- Arquitetura e implementação técnica.
+- Estrutura de cenas.
+- Scripts.
+- Recursos.
+- Persistência.
+- Integração entre sistemas.
+
+**ART_DIRECTION.md**
+- Identidade visual.
+- Paleta.
+- Estilo artístico.
+- Referências.
+- Modelagem e animação.
+
+**CIVILIZATION_BIBLE.md**
+- História de cada civilização.
+- Especializações.
+- Identidade cultural.
+- Arquitetura.
+- Tecnologias.
+- Tipos de puzzles associados.
+- Relações com as criaturas.
+
+**CREATURE_BIBLE.md**
+- Famílias.
+- Espécies.
+- Atributos.
+- Habilidades.
+- Comportamentos.
+- Domesticação.
+- Montarias.
+
+**BLUEPRINT_SYSTEM.md**
+- Categorias e raridades.
+- Regras de desbloqueio.
+- Fragmentos.
+- Requisitos de fabricação.
+- Relação com civilizações.
+- Relação entre utilidade e dificuldade.
+
+**PUZZLE_SYSTEM.md**
+- Tipos de puzzles.
+- Níveis de dificuldade.
+- Regras de interação.
+- Sistema de pistas.
+- Recompensas.
+- Integração com criaturas e artefatos.
+
+**ROADMAP.md**
+- Fases.
+- Marcos.
+- Dependências.
+
+**TASKS.md**
+- Tarefas técnicas e criativas.
+- Prioridades.
+- Critérios de aceitação.
+
+**BUG_LOG.md**
+- Registro de problemas.
+- Causas.
+- Soluções.
+
+**REGRESSION_TESTS.md**
+- Testes para impedir que alterações quebrem sistemas existentes.
+
+O NotebookLM deve receber os documentos como fontes separadas. Assim dá para consultar o conteúdo completo sem misturar decisão de design com detalhe técnico.
+
+O GitHub continua sendo a fonte oficial e versionada dos documentos e arquivos do projeto.
+
+---
+
+# 16. ESTRATÉGIA DE DESENVOLVIMENTO
+
+O desenvolvimento vai por etapas: primeiro os sistemas fundamentais, depois a expansão de conteúdo.
+
+## Fase 1 — Protótipo jogável
+- Criar projeto Godot.
+- Implementar movimentação do jogador.
+- Implementar câmera em terceira pessoa.
+- Criar um ambiente de teste.
+- Implementar colisões e interações básicas.
+
+## Fase 2 — Primeira criatura
+- Criar Fyrn com modelo provisório.
+- Implementar movimentação e navegação.
+- Implementar sistema de comandos.
+- Implementar máquina de estados.
+- Implementar comportamento de seguir o jogador.
+
+## Fase 3 — Domesticação e relacionamento
+- Criar interação com a criatura.
+- Implementar desafio de domesticação.
+- Implementar afinidade, experiência e cuidados.
+- Criar interface básica.
+
+## Fase 4 — Trabalho e produção
+- Implementar atribuição manual de tarefas.
+- Criar uma estação térmica.
+- Integrar Fyrn à estação.
+- Implementar inventário e processamento.
+
+## Fase 5 — Exploração arqueológica
+- Criar uma ruína pequena.
+- Implementar interação com artefatos.
+- Criar registros históricos.
+- Implementar diário ou códice.
+- Criar o primeiro puzzle.
+- Criar o primeiro blueprint desbloqueável.
+- Implementar o registro de descobertas.
+
+## Fase 6 — Construção e equipamentos
+- Implementar construção modular.
+- Criar fabricação baseada em blueprints.
+- Implementar um equipamento desbloqueável.
+- Implementar uma sela para uma criatura compatível.
+- Criar um equipamento ou arma.
+
+## Fase 7 — Combate e expansão
+- Implementar combate do jogador.
+- Integrar Fyrn ao combate.
+- Criar ameaças e inimigos.
+- Expandir o ambiente e os pontos de interesse.
+
+## Fase 8 — Expansão arqueológica
+- Criar uma segunda ruína.
+- Implementar puzzles de dificuldade intermediária.
+- Implementar fragmentos de blueprint.
+- Criar registros de uma segunda civilização.
+- Implementar diferentes recompensas arqueológicas.
+
+---
+
+# 17. ESCOPO DO MVP
+
+O primeiro MVP deve demonstrar que o ciclo central de Eldervora funciona.
+
+Conteúdo mínimo:
+
+- Uma pequena região explorável.
+- Um bioma.
+- Uma ruína de uma civilização antiga.
+- Um conjunto pequeno de registros históricos.
+- Um puzzle arqueológico.
+- Um blueprint recuperável por meio da resolução do puzzle.
+- Uma criatura domesticável: Fyrn.
+- Um desafio de domesticação.
+- Sistema básico de inventário.
+- Uma estação de produção.
+- Uma construção simples.
+- Uma interação entre Fyrn e a estação.
+- Um equipamento desbloqueável.
+
+**Fora do primeiro MVP:**
+
+- Mundo gigantesco.
+- Muitas civilizações completas.
+- Grande quantidade de criaturas.
+- Multiplayer.
+- Proceduralização complexa.
+- Sistema econômico avançado.
+- Grandes campanhas narrativas.
+- Centenas de blueprints.
+- Montarias múltiplas e combate montado completo.
+- Puzzles lendários de grande escala.
+
+Isso tudo pode vir depois que o núcleo do jogo estiver validado.
+
+---
+
+# 18. CRITÉRIOS DE QUALIDADE
+
+O projeto deve ser avaliado considerando:
+
+**Gameplay**
+- Controles responsivos.
+- Câmera funcional.
+- Mecânicas compreensíveis.
+- Progressão coerente.
+- Interações consistentes.
+
+**Criaturas**
+- Comportamento previsível e funcional.
+- Comandos confiáveis.
+- Navegação adequada.
+- Animações coerentes.
+- Funções de trabalho bem definidas.
+
+**Exploração**
+- Ruínas interessantes.
+- Descobertas com significado.
+- Pistas compreensíveis.
+- Recompensas relevantes.
+
+**Puzzles**
+- Regras claras.
+- Soluções verificáveis.
+- Dificuldade progressiva.
+- Pistas coerentes.
+- Recompensas proporcionais ao desafio.
+
+**Blueprints**
+- Utilidade real.
+- Origem narrativa coerente.
+- Raridade significativa.
+- Requisitos de fabricação compreensíveis.
+- Progressão equilibrada.
+
+**Performance**
+- Taxa de quadros estável.
+- Uso adequado de memória.
+- Carregamento eficiente.
+- IA escalável.
+- Ausência de processamento desnecessário.
+
+---
+
+# 19. PRINCÍPIOS DE DESENVOLVIMENTO
+
+1. Desenvolver um sistema funcional antes de criar muitas variações de conteúdo.
+2. Priorizar protótipos jogáveis em vez de documentação interminável.
+3. Não criar arte final antes de validar as mecânicas.
+4. Evitar sistemas complexos sem necessidade comprovada.
+5. Usar GDScript tipado e arquitetura modular.
+6. Documentar decisões importantes.
+7. Manter o projeto versionado no GitHub.
+8. Testar cada sistema antes de integrá-lo aos demais.
+9. Usar IA para acelerar tarefas, mas revisar todo código e conteúdo produzido.
+10. Garantir que exploração, história, criaturas e progressão estejam conectadas.
+11. Não transformar blueprints em simples recompensas sem contexto: cada descoberta importante deve ter uma origem coerente no mundo.
+12. Evitar que todas as civilizações, criaturas e equipamentos tenham funções semelhantes.
+13. Não tornar todos os puzzles obrigatórios para avançar na história principal.
+14. Evitar puzzles difíceis apenas por serem demorados ou pouco claros.
+15. Fazer com que os conhecimentos mais valiosos representem conquistas significativas.
+16. Evitar transformar a coleta de fragmentos em repetição desnecessária.
+17. Preservar a coerência entre a tecnologia recuperada e a civilização que a desenvolveu.
+
+---
+
+# 20. PRINCIPAL DIRETRIZ CRIATIVA
+
+Eldervora deve ser um mundo em que o jogador tenha curiosidade de descobrir o que existe depois da próxima montanha, dentro da próxima ruína ou por trás de uma estrutura antiga.
+
+A história não deve ser apenas contada ao jogador. Ela deve ser descoberta.
+
+As criaturas não devem ser apenas ferramentas de produção ou combate. Elas devem fazer parte da identidade do planeta e da relação entre o passado e o presente.
+
+Os blueprints não devem ser apenas receitas de fabricação. Eles representarão o conhecimento recuperado de povos que já não existem.
+
+Os puzzles não devem ser obstáculos artificiais. Eles devem representar a inteligência, a cultura e as tecnologias das antigas civilizações.
+
+Cada grande descoberta deve representar uma conquista intelectual e exploratória.
+
+**A exploração revela o passado. Os puzzles permitem compreender seus segredos. Os blueprints transformam esse conhecimento em novas possibilidades para o futuro.**
+
+Eldervora é um mundo que perdeu suas civilizações, mas não perdeu completamente aquilo que elas construíram. Cabe ao jogador recuperar esse conhecimento, compreender o que aconteceu e descobrir o verdadeiro significado dos reinos perdidos.
